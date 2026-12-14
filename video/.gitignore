@@ -1,0 +1,23 @@
+# Keep local tools, media, voice drafts, caches and renders on the workstation.
+.env
+.env.*
+*.key
+*.pem
+*.log
+__pycache__/
+*.py[cod]
+narration.json
+takes/
+renders/
+cache/
+Tools/
+Projects/
+Output/
+*.blend*
+*.exr
+*.wav
+*.m4a
+*.mp3
+*.mp4
+*.mov
+*.zip
