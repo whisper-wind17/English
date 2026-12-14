@@ -5,6 +5,7 @@
 | 要做的事 | 入口 |
 | --- | --- |
 | 查看当前进度和下一步 | [NEXT.md](NEXT.md) |
+| 本地制作自然科普视频 | [制作能力地图与自检](video/README.md) · [EP01《珍珠的生成》](video/episodes/EP01-pearl/README.md) |
 | 查看当前发布数量、校验值、审核分布 | [发布清单](anki/klose/releases/current.json) |
 | 更新 Anki | [当前导入 SOP](docs/ANKI_CURRENT_RELEASE_IMPORT.md) |
 | 修改数据或代码 | [变更流程](docs/CHANGE_WORKFLOW.md)、[AGENTS.md](AGENTS.md) |
