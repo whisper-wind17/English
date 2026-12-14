@@ -40,6 +40,8 @@
 | 剪辑旁白 30.47 秒 | `Projects\Klose_Pearl_Film\Klose_Pearl_2s` 同名 WAV、JSON、SRT 配套使用。试片在回答前增加 1.51 秒，让 25.29–27.29 秒成为思考区间。 |
 | 成片 31.60 秒，948 帧 | 末尾约 1.13 秒配乐收尾。`Output\Pearl\` 下的 `Klose_Pearl.mp4`、`Klose_Pearl_Blender.mp4`、`Klose_Pearl_AB.mp4` 和 `Klose_Pearl_Player.html` 可在 Windows 本地查看。 |
 
+**字幕有两个版本。** 在 `Klose_Pearl_Film` 中，剪辑字幕 `Klose_Pearl_2s.srt` 的第 14 条从 27.190 秒开始，成片字幕 `Klose_Pearl.srt` 已调到 27.290 秒。复核试片用后者。正式版在揭晓前一帧、揭晓帧分别检查画面和字幕，别让答案提前出现。
+
 试片的 Blender 工程位于 `D:\KloseVideo\Projects\Klose_Pearl_Blender\`。`Klose_pearl.blend` 对应第 1–275 帧，`Klose_oyster.blend` 对应 265–420，`Klose_sac.blend` 对应 321–691，`Klose_answer.blend` 对应 668–948。重叠区用于转场。新增的细胞起源镜头需要另做。
 
 **正式时间轴以最终剪辑旁白为准。** 核对标记单位、起止顺序、正文覆盖与音频边界。试片 JSON 的 `words` 采用毫秒级 `begin_time`、`end_time`。在词间插入停顿时，插入点之后的词、字幕、镜头提示和音乐提示一起平移，重新生成时间轴。Blender 第 `f` 帧的起点为 `(f-1)/fps` 秒。新稿不得沿用试片的固定帧数和时长。
