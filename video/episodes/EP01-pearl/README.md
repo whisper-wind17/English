@@ -54,3 +54,5 @@
 ## 最近一次实测
 
 旧对话能读 D 盘试片，`Projects` 与 `Output` 写入返回 WinError 5。`Voice` 临时读写通过。用独立临时目录承接输出，D 盘 Blender 实际渲染、FFmpeg 编解码与 ffprobe 核验通过。OpenCL 独立小图通过。百炼试片预检命中，新增付费合成 0 次。新增本地文件夹之后，**新对话的 D 盘写入仍待实测**。
+
+仓库侧已用 [GitHub Actions](https://github.com/whisper-wind17/English/actions/runs/49223209914) 执行完整重建和回归。反向检查覆盖未获写权限时停止渲染、缺少 Voice 时仍能用本地素材、失败后清理与重新运行、拒收帧数或音轨异常的样片。已核对仓库内链接和 7 个变更文件，原英语学习记录保留，Anki 目录的 Git 树未变。这些检查不代替新对话的权限测试和正式成片验收。
