@@ -1,14 +1,16 @@
 # Klose 自然科普视频制作能力地图
 
-[项目进度](../NEXT.md) · [EP01《珍珠的生成》任务单](episodes/EP01-pearl/README.md) · [本机自检](preflight.py)
+[系列制作要求](SERIES.md) · [项目进度](../NEXT.md) · [EP01《珍珠的生成》任务单](episodes/EP01-pearl/README.md) · [本机自检](preflight.py)
 
-**从这里接手**　2026-12-15 已完成 [EP01 v003 文案与分镜](episodes/EP01-pearl/README.md)。内容待审，尚未授权合成。D 盘工程及输出目录在新会话中仍拒写。
+本系列以 **BBC 自然纪录片的叙事品质** 为标杆，面向 **9～12 岁儿童**。每集先读[系列制作要求](SERIES.md)，用 Markdown 维护主稿，HTML 审稿，定稿后再导出 PDF。
+
+**从这里接手**　2026-12-15 · [EP01 v004 文案与分镜](episodes/EP01-pearl/README.md)待审，尚未授权合成。上次本机复测时，D 盘工程及输出目录均拒写。
 
 ## 在 Klose-Learning 新开本地对话
 
-> 继续 EP01《珍珠是如何生成的？》v003。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，先核对 v003 文案与最新意见，保留已确认的改动。定稿获批前不要调用付费合成。
+> 继续 EP01《珍珠是如何生成的？》v004。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/SERIES.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，先核对 v004 主稿与最新意见，保留已确认的改动。定稿和付费授权均确认后方可合成。
 
-使用当前电脑的本地对话，工作文件夹包含 `D:\KloseVideo`。通过 GitHub 连接器读取同一个 main 提交即可。无需克隆整个英语仓库。仓库保存流程、自检、各集方案与检查点。本机保存工具、私有文稿、媒体、工程与缓存。没有本机工程时，单靠本仓库无法复建试片。
+使用当前电脑的本地对话，工作文件夹包含 `D:\KloseVideo`。通过 GitHub 连接器读取同一个 main 提交即可。无需克隆整个英语仓库。仓库保存流程、自检、各集方案与检查点。个人文件库或本集工作区保存私有文稿。本机保存工具、媒体、工程与缓存。没有本机工程时，单靠本仓库无法复建试片。
 
 ## 本机自检 · 无需调用百炼
 
@@ -58,7 +60,7 @@ try {
 
 - 本机 MCP 入口为 `C:\workspace\Klose_Tools\BailianMCP\server.py`，固定收稿文件为 `C:\workspace\Klose_Tools\Voice\narration.json`。迁移视频工程无需修改 MCP 参数。密钥由 MCP 从 Windows 凭据管理器读取，禁止将密钥写入聊天、文件或 Git。
 - 需要检查时调用 `bailian_check(network=false)`。它只检查本机凭据读取与格式，不验证云端授权。`bailian_preview()` 只预检当前收稿文件，旧稿命中不能作为新稿命中的依据。
-- 方案评审期间文稿保存在本集目录。定稿后备份旧收稿文件，确保没有并发任务，再写入仅含 `text` 和 `instruction` 的 UTF-8 JSON。正文只含需要朗读的文字。音色、停顿意图写入说明，镜头号、标注与字幕断行另存。
+- 评审期间用个人文件库或本集目录中的同版主稿，转入正式制作时同步到本集目录。定稿后备份旧收稿文件，确保没有并发任务，再写入仅含 `text` 和 `instruction` 的 UTF-8 JSON。正文只含需要朗读的文字。音色、停顿意图写入说明，镜头号、标注与字幕断行另存。
 - 预检后核对文稿、语气、`draft_id`、估算计费字符、模型、音色与采样率。本机配置为北京 `qwen-audio-3.1-tts-plus`、`xunanchuan_v3.1`、24 kHz。本机保护上限为估算正文 2,000 计费字符、说明 500 字符，实际计费以账单为准。
 
 | 预检或合成状态 | 动作 |
