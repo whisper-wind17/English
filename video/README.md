@@ -4,11 +4,11 @@
 
 本系列以 **BBC 自然纪录片的叙事品质** 为标杆，面向 **9～12 岁儿童**。每集先读[系列制作要求](SERIES.md)，用 Markdown 维护主稿，HTML 审稿，定稿后再导出 PDF。
 
-**从这里接手**　2026-12-15 · [EP01 v007 旁白与逐秒分镜](episodes/EP01-pearl/README.md)已通过内容审核，定稿 PDF 及无声分镜预演已完成。整稿超出本地预算，分段合成待单独授权。已启动正式制作并建立预排时间线。所有新增制作文件只写 D 盘。Windows 工作区掉线，Voice 迁移和客户端切换待验证。
+**从这里接手**　2026-12-15 · [EP01 v007 旁白与逐秒分镜](episodes/EP01-pearl/README.md)已通过内容审核，定稿 PDF 及无声分镜预演已完成。D 盘 Projects、Output、Voice 与 Blender 实际渲染已通过自检。v007 已授权两段各一次，合成状态待查。工程在 D 盘分段渲染。当前工作区断线，恢复后先核对提交记录、原声和实际服务路径。
 
 ## 在 Klose-Learning 新开本地对话
 
-> 继续 EP01《珍珠是如何生成的？》v007。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/SERIES.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，核对 v007 定稿摘要、无声预演及任务单中的两段预检结果。先核实本机 D 盘 Voice 路径与 MCP 实际输出路径一致，再确认付费授权和缓存。
+> 继续 EP01《珍珠是如何生成的？》v007。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/SERIES.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，核对 v007 定稿摘要、无声预演及任务单中的两段预检结果。先核对任务单中的合成授权范围、本机回执、未决请求和缓存，确认当前 MCP 实际使用 D 盘 Voice 后再处理未提交的分段。
 
 使用当前电脑的本地对话，工作文件夹包含 `D:\KloseVideo`。通过 GitHub 连接器读取同一个 main 提交即可。无需克隆整个英语仓库。仓库保存流程、自检、各集方案与检查点。个人文件库或本集工作区保存私有文稿。本机保存工具、媒体、工程与缓存。没有本机工程时，单靠本仓库无法复建试片。
 
@@ -62,7 +62,7 @@ try {
 ## 百炼费用与故障处理
 
 - 迁移前的 `C:\workspace\Klose_Tools\BailianMCP\server.py` 把输入、原声、时间戳、待处理标记和缓存固定在 C 盘 Voice。旧版不接受目录链接。保留旧程序和原有文件，只读核查历史缓存、锁与待处理记录。若结果不明，停止合成，先核对用量。
-- 目标入口 `D:\KloseVideo\Tools\BailianMCP\server.py`。在 D 盘副本中将固定数据目录及工具说明改为 `D:\KloseVideo\Voice`，保留单次预算、路径检查、缓存键、锁、禁止自动重试与 Windows 凭据读取逻辑。原有完整缓存按摘要目录复制并核对，不删除原件。对照原脚本检查变更范围，运行同版离线测试。不得在聊天、文件或 Git 中写密钥。
+- 已部署入口 `D:\KloseVideo\Tools\BailianMCP\server.py`。D 盘副本已将固定数据目录及工具说明改为 `D:\KloseVideo\Voice`，保留单次预算、路径检查、缓存键、锁、禁止自动重试与 Windows 凭据读取逻辑。原有完整缓存按摘要目录复制并核对，不删除原件。对照原脚本检查变更范围，运行同版离线测试。不得在聊天、文件或 Git 中写密钥。
 - 桌面端 MCP 的 Python 命令保留，启动参数改为 `-I -B D:\KloseVideo\Tools\BailianMCP\server.py` 后重启该服务。调用 `bailian_check(network=false)`，确认返回的 `data_directory` 确实为 D 盘目标。若仍显示 C 盘或路径未验证，不在该服务执行合成。新收稿文件为 `D:\KloseVideo\Voice\narration.json`。
 - 需要检查时调用 `bailian_check(network=false)`。它只检查本机凭据读取与格式，不验证云端授权。`bailian_preview()` 只预检当前收稿文件，旧稿命中不能作为新稿命中的依据。
 - 评审期间用个人文件库或本集目录中的同版主稿，转入正式制作时同步到本集目录。定稿后备份旧收稿文件，确保没有并发任务，再写入仅含 `text` 和 `instruction` 的 UTF-8 JSON。正文只含需要朗读的文字。音色、停顿意图写入说明，镜头号、标注与字幕断行另存。
@@ -72,7 +72,7 @@ try {
 | --- | --- |
 | `cached=true` 且文件完整 | 直接复用返回的 `wav` 和 `timestamps`，新增合成 0 次。 |
 | 未命中，当前定稿尚未获合成授权 | 向 Kevin 展示精确文稿、说明、摘要及预计用量，等待授权。启动制作不等于授权付费。 |
-| 未命中，已明确授权该稿 | 再预检确认摘要未变，按原值调用一次 `bailian_synthesize(draft_id=…)`。整稿一次合成，保存返回的原声、标记、摘要和用量。 |
+| 未命中，已明确授权该稿 | 再预检确认摘要未变，按原值调用一次 `bailian_synthesize(draft_id=…)`。按已授权的稿件范围保存原声、标记、摘要和用量。分段授权逐段核对，单段至多一次。 |
 | 稿件、语气或参数改变 | 原摘要及对应授权失效，回到预检。纯剪辑、字幕、背景音乐和重渲染无需合成。 |
 | 超时、断线、残缺文件、`request.pending` 或锁 | 暂停合成，检查 `Voice\takes\<draft_id>\` 和百炼用量。结果不明时不重试、不删锁、不手工填缓存，不切回旧付费脚本。 |
 

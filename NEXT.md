@@ -2,11 +2,11 @@
 
 ## 2026-12-15 · 自然科普视频
 
-先读[系列制作要求](video/SERIES.md)、[制作能力地图](video/README.md)和 [EP01 任务单](video/episodes/EP01-pearl/README.md)。全系列以 BBC 自然纪录片的叙事品质为标杆，面向 9～12 岁儿童。EP01《珍珠是如何生成的？》v007 已由 Kevin 审稿通过。15 段、1,200 个汉字、计划 8 分 35 秒。个人文件库中 `EP01-Pearl-v007-final.md`、定稿 PDF 和同版无声分镜预演（MP4、HTML）已完成。**付费合成尚未授权。** 整稿预检 2,544 个计费字符，超过单次 2,000 上限。两段候选预检为 1,319 和 1,225，详见任务单，未发起付费请求。[系列规范验证](https://github.com/whisper-wind17/English/actions/runs/49445818821)通过构建、发布校验与 42 项回归测试。
+先读[系列制作要求](video/SERIES.md)、[制作能力地图](video/README.md)和 [EP01 任务单](video/episodes/EP01-pearl/README.md)。全系列以 BBC 自然纪录片的叙事品质为标杆，面向 9～12 岁儿童。EP01《珍珠是如何生成的？》v007 已由 Kevin 审稿通过。15 段、1,200 个汉字、计划 8 分 35 秒。个人文件库中 `EP01-Pearl-v007-final.md`、定稿 PDF 和同版无声分镜预演（MP4、HTML）已完成。**Kevin 已授权两次付费合成。** 仅限任务单中 v007 的 01–08、09–15 两个分段，各一次。预检分别为 1,319 和 1,225 个计费字符。整稿超过单次 2,000 上限，不提交。授权不代表实际扣费，断线后先核对本机回执，结果不明时不重试。
 
-**已按 Kevin 要求启动 v007 制作。** [制作时间线](video/episodes/EP01-pearl/EP01-v007-assembly.xml)以 30 fps 预排 116 个镜头，含 58 个旁白窗口。Look01 四段作为剪辑占位，其他 491 秒尚待制作。时间线已核对帧区间和旁白偏移，尚未在本机剪辑软件导入。样片保存在 `Output/EP01-pearl/EP01-v007-Look01.mp4`。
+**D 盘自检通过。** 所有制作文件和临时文件只写 `D:\KloseVideo`。本机工程 `Projects/EP01-pearl/v007/production01/` 已开始分段渲染。[制作时间线](video/episodes/EP01-pearl/EP01-v007-assembly.xml)共 116 镜、15,450 帧。任务单已有 58 个旁白窗口的 110 条字幕分句。合片、实录对齐、混音和全片验收未完成。
 
-**所有新制作文件只写 D 盘。** 目标目录 `D:\KloseVideo\Voice`，包括收稿、WAV、时间戳、缓存和锁。旧版 MCP 的收稿与输出固定在 C 盘，不对其调用合成。准备 D 盘部署时 Windows 连接中断。重连后先查本机目录和挂起状态，按能力地图迁移、验证，再按任务单核对授权及分段预检。D 盘项目与渲染在 Look01 阶段通过。新 Voice 路径、MCP 切换及本轮自检均待实测，新增合成 0 次。
+**恢复制作时先核对本机状态。** Windows 连接中断，D 盘 MCP 离线预检通过，但断线前本对话的 MCP 仍返回旧的 C 盘路径。已有 D 盘本机入口 `EP01-v007-Qwen.cmd`。先查 `production01/qa/` 中的提交标记、锁和回执，再核对 `Voice/takes/`。不要并行运行两个入口，不向旧服务提交。下一步见 [EP01 任务单](video/episodes/EP01-pearl/README.md)。[系列规范验证](https://github.com/whisper-wind17/English/actions/runs/49445818821)为此前的构建、发布校验与 42 项回归测试记录。
 
 ## 英语学习
 
