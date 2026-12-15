@@ -2,7 +2,7 @@
 
 ## 2026-12-15 · 自然科普视频
 
-先读[系列制作要求](video/SERIES.md)、[制作能力地图](video/README.md)和 [EP01 任务单](video/episodes/EP01-pearl/README.md)。全系列以 BBC 自然纪录片的叙事品质为标杆，面向 9～12 岁儿童。EP01《珍珠是如何生成的？》当前为 v005，14 段，1,476 个汉字，预计 7 分 40 秒。**HTML 待审，尚未定稿或授权付费合成。** 从个人文件库的 `EP01-Pearl-v005.md`、同版 HTML 及最新意见接手，定稿后再导出 PDF。v004 及更早版本仅供对照。正式工程未创建。[系列规范验证](https://github.com/whisper-wind17/English/actions/runs/49445818821)通过构建、发布校验与 42 项回归测试。
+先读[系列制作要求](video/SERIES.md)、[制作能力地图](video/README.md)和 [EP01 任务单](video/episodes/EP01-pearl/README.md)。全系列以 BBC 自然纪录片的叙事品质为标杆，面向 9～12 岁儿童。EP01《珍珠是如何生成的？》当前为 v006，15 段，1,630 个汉字，预计 8 分 35 秒。第 09 段新增珍珠的底色与虹彩。**HTML 待审，尚未定稿或授权付费合成。** 从个人文件库的 `EP01-Pearl-v006.md`、同版 HTML 及最新意见接手，定稿后再导出 PDF。v005 及更早版本仅供对照。正式工程未创建。[系列规范验证](https://github.com/whisper-wind17/English/actions/runs/49445818821)通过构建、发布校验与 42 项回归测试。
 
 新对话复测 Projects、Output 均拒写，Voice 读写通过。独立小样渲染、编解码、OpenCL 及 4 项自检回归通过。正式制作前仍需在具有 D 盘工作目录写权限的会话中重跑自检。制作工具与英语学习状态不变。
 
