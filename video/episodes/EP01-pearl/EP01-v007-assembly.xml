@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xmeml>
+<xmeml version="5">
+  <sequence id="sequence-1">
+    <name>EP01 v007 · 制作时间线 01 · 预排</name>
+    <duration>15450</duration><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+    <timecode><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><string>00:00:00:00</string><frame>0</frame><displayformat>NDF</displayformat></timecode>
+    <media>
+      <video><format><samplecharacteristics><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><width>1920</width><height>1080</height><anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio><fielddominance>none</fielddominance></samplecharacteristics></format><track>
+        <clipitem id="clipitem-1"><name>EP01-v007-Look01.mp4</name><enabled>TRUE</enabled><duration>720</duration><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><start>2130</start><end>2400</end><in>0</in><out>270</out><file id="file-1"><name>EP01-v007-Look01.mp4</name><pathurl>file://localhost/D:/KloseVideo/Output/EP01-pearl/EP01-v007-Look01.mp4</pathurl><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><duration>720</duration><timecode><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><string>00:00:00:00</string><frame>0</frame><displayformat>NDF</displayformat></timecode><media><video><samplecharacteristics><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><width>1920</width><height>1080</height><anamorphic>FALSE</anamorphic><pixelaspectratio>square</pixelaspectratio><fielddominance>none</fielddominance></samplecharacteristics></video></media></file><sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack></clipitem>
+        <clipitem id="clipitem-2"><name>EP01-v007-Look01.mp4</name><enabled>TRUE</enabled><duration>720</duration><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><start>7500</start><end>7680</end><in>270</in><out>450</out><file id="file-1"/><sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack></clipitem>
+        <clipitem id="clipitem-3"><name>EP01-v007-Look01.mp4</name><enabled>TRUE</enabled><duration>720</duration><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><start>7830</start><end>7920</end><in>450</in><out>540</out><file id="file-1"/><sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack></clipitem>
+        <clipitem id="clipitem-4"><name>EP01-v007-Look01.mp4</name><enabled>TRUE</enabled><duration>720</duration><rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate><start>8670</start><end>8850</end><in>540</in><out>720</out><file id="file-1"/><sourcetrack><mediatype>video</mediatype><trackindex>1</trackindex></sourcetrack></clipitem>
+        <enabled>TRUE</enabled><locked>FALSE</locked>
+      </track></video>
+      <audio><numOutputChannels>2</numOutputChannels><track><enabled>TRUE</enabled><locked>FALSE</locked></track></audio>
+    </media>
+    <marker><name>01 / 001  西澳海岸退浪</name><comment>待制 · 无旁白</comment><in>0</in><out>90</out></marker>
+    <marker><name>01 / 002  摊开的贝</name><comment>待制 · A [0, 42)</comment><in>90</in><out>390</out></marker>
+    <marker><name>01 / 003  留给观察</name><comment>待制 · 无旁白</comment><in>390</in><out>480</out></marker>
+    <marker><name>01 / 004  手指入画</name><comment>待制 · A [42, 56)</comment><in>480</in><out>600</out></marker>
+    <marker><name>01 / 005  沿外套膜触摸</name><comment>待制 · 无旁白</comment><in>600</in><out>660</out></marker>
+    <marker><name>01 / 006  停住并收紧景别</name><comment>待制 · A [56, 76)</comment><in>660</in><out>810</out></marker>
+    <marker><name>01 / 007  样本盘前停顿</name><comment>待制 · 无旁白</comment><in>810</in><out>870</out></marker>
+    <marker><name>02 / 008  考察总数</name><comment>待制 · A [76, 95)</comment><in>870</in><out>1020</out></marker>
+    <marker><name>02 / 009  西澳样本 6-1</name><comment>待制 · 无旁白</comment><in>1020</in><out>1110</out></marker>
+    <marker><name>02 / 010  六毫米标尺</name><comment>待制 · A [95, 115)</comment><in>1110</in><out>1260</out></marker>
+    <marker><name>02 / 011  读六小格</name><comment>待制 · 无旁白</comment><in>1260</in><out>1350</out></marker>
+    <marker><name>02 / 012  珠面叠化到细沙</name><comment>待制 · A [115, 150)</comment><in>1350</in><out>1620</out></marker>
+    <marker><name>02 / 013  海流推沙</name><comment>待制 · 无旁白</comment><in>1620</in><out>1650</out></marker>
+    <marker><name>02 / 014  完整样本</name><comment>待制 · A [150, 164)</comment><in>1650</in><out>1770</out></marker>
+    <marker><name>02 / 015  片名</name><comment>待制 · 无旁白</comment><in>1770</in><out>1830</out></marker>
+    <marker><name>03 / 016  固定海床机位</name><comment>待制 · 无旁白</comment><in>1830</in><out>1920</out></marker>
+    <marker><name>03 / 017  卷沙</name><comment>待制 · A [164, 177)</comment><in>1920</in><out>2040</out></marker>
+    <marker><name>03 / 018  细沙沉降</name><comment>待制 · 无旁白</comment><in>2040</in><out>2130</out></marker>
+    <marker><name>03 / 019  壳缝开启</name><comment>Look01 样片占位 · A [177, 203)</comment><in>2130</in><out>2310</out></marker>
+    <marker><name>03 / 020  物种标记与水流</name><comment>Look01 样片占位 · 无旁白</comment><in>2310</in><out>2400</out></marker>
+    <marker><name>03 / 021  退到全景</name><comment>待制 · A [203, 222)</comment><in>2400</in><out>2550</out></marker>
+    <marker><name>03 / 022  返回壳缝</name><comment>待制 · 无旁白</comment><in>2550</in><out>2610</out></marker>
+    <marker><name>03 / 023  鳃丝滤食</name><comment>待制 · A [222, 261)</comment><in>2610</in><out>2910</out></marker>
+    <marker><name>03 / 024  追踪微藻</name><comment>待制 · 无旁白</comment><in>2910</in><out>2940</out></marker>
+    <marker><name>04 / 025  微藻到口部</name><comment>待制 · A [261, 275)</comment><in>2940</in><out>3060</out></marker>
+    <marker><name>04 / 026  消化道对照</name><comment>待制 · A [275, 304)</comment><in>3060</in><out>3300</out></marker>
+    <marker><name>04 / 027  切至空壳</name><comment>待制 · 无旁白</comment><in>3300</in><out>3360</out></marker>
+    <marker><name>04 / 028  外壳与指尖</name><comment>待制 · A [304, 313)</comment><in>3360</in><out>3450</out></marker>
+    <marker><name>04 / 029  翻壳</name><comment>待制 · 无旁白</comment><in>3450</in><out>3600</out></marker>
+    <marker><name>04 / 030  内壁与珍珠</name><comment>待制 · A [313, 347)</comment><in>3600</in><out>3840</out></marker>
+    <marker><name>04 / 031  同框观察</name><comment>待制 · 无旁白</comment><in>3840</in><out>3900</out></marker>
+    <marker><name>05 / 032  淡水蚌过场</name><comment>待制 · A [347, 361)</comment><in>3900</in><out>4020</out></marker>
+    <marker><name>05 / 033  餐桌发现</name><comment>待制 · 无旁白</comment><in>4020</in><out>4170</out></marker>
+    <marker><name>05 / 034  实验室检查</name><comment>待制 · A [361, 386)</comment><in>4170</in><out>4380</out></marker>
+    <marker><name>05 / 035  纹理对照</name><comment>待制 · 无旁白</comment><in>4380</in><out>4560</out></marker>
+    <marker><name>05 / 036  局部标记</name><comment>待制 · A [386, 407)</comment><in>4560</in><out>4740</out></marker>
+    <marker><name>06 / 037  保持对照</name><comment>待制 · A [407, 420)</comment><in>4740</in><out>4830</out></marker>
+    <marker><name>06 / 038  回到贝壳</name><comment>待制 · 无旁白</comment><in>4830</in><out>4890</out></marker>
+    <marker><name>06 / 039  外套膜位置</name><comment>待制 · A [420, 443)</comment><in>4890</in><out>5070</out></marker>
+    <marker><name>06 / 040  薄膜标记</name><comment>待制 · 无旁白</comment><in>5070</in><out>5130</out></marker>
+    <marker><name>06 / 041  造壳细胞着色</name><comment>待制 · A [443, 467)</comment><in>5130</in><out>5310</out></marker>
+    <marker><name>06 / 042  壳与细胞间隙</name><comment>待制 · 无旁白</comment><in>5310</in><out>5370</out></marker>
+    <marker><name>06 / 043  晶片沉积</name><comment>待制 · A [467, 499)</comment><in>5370</in><out>5610</out></marker>
+    <marker><name>06 / 044  侧视叠层</name><comment>待制 · 无旁白</comment><in>5610</in><out>5670</out></marker>
+    <marker><name>06 / 045  回到壳内壁</name><comment>待制 · A [499, 515)</comment><in>5670</in><out>5790</out></marker>
+    <marker><name>06 / 046  锁定细胞</name><comment>待制 · 无旁白</comment><in>5790</in><out>5820</out></marker>
+    <marker><name>07 / 047  组织深处</name><comment>待制 · A [515, 530)</comment><in>5820</in><out>5940</out></marker>
+    <marker><name>07 / 048  机制切入</name><comment>待制 · 无旁白</comment><in>5940</in><out>6000</out></marker>
+    <marker><name>07 / 049  细胞位移</name><comment>待制 · A [530, 558)</comment><in>6000</in><out>6210</out></marker>
+    <marker><name>07 / 050  追踪细胞</name><comment>待制 · 无旁白</comment><in>6210</in><out>6300</out></marker>
+    <marker><name>07 / 051  增殖合拢</name><comment>待制 · A [558, 581)</comment><in>6300</in><out>6480</out></marker>
+    <marker><name>07 / 052  立体确认</name><comment>待制 · 无旁白</comment><in>6480</in><out>6600</out></marker>
+    <marker><name>07 / 053  珍珠囊标记</name><comment>待制 · A [581, 588)</comment><in>6600</in><out>6660</out></marker>
+    <marker><name>07 / 054  剖面</name><comment>待制 · 无旁白</comment><in>6660</in><out>6690</out></marker>
+    <marker><name>08 / 055  分泌方向对照</name><comment>待制 · A [588, 620)</comment><in>6690</in><out>6930</out></marker>
+    <marker><name>08 / 056  进入囊腔</name><comment>待制 · 无旁白</comment><in>6930</in><out>7020</out></marker>
+    <marker><name>08 / 057  初始矿物沉积</name><comment>待制 · A [620, 648)</comment><in>7020</in><out>7230</out></marker>
+    <marker><name>08 / 058  表面晶片</name><comment>待制 · 无旁白</comment><in>7230</in><out>7290</out></marker>
+    <marker><name>08 / 059  标记旧表面</name><comment>待制 · A [648, 677)</comment><in>7290</in><out>7500</out></marker>
+    <marker><name>08 / 060  金线外生长</name><comment>Look01 样片占位 · 无旁白</comment><in>7500</in><out>7680</out></marker>
+    <marker><name>08 / 061  囊壁与完整珠体</name><comment>待制 · A [677, 698)</comment><in>7680</in><out>7830</out></marker>
+    <marker><name>09 / 062  海水双珠</name><comment>Look01 样片占位 · 无旁白</comment><in>7830</in><out>7920</out></marker>
+    <marker><name>09 / 063  淡水珠入画</name><comment>待制 · B [0, 42)</comment><in>7920</in><out>8220</out></marker>
+    <marker><name>09 / 064  四色同光</name><comment>待制 · 无旁白</comment><in>8220</in><out>8310</out></marker>
+    <marker><name>09 / 065  整体底色</name><comment>待制 · B [42, 60)</comment><in>8310</in><out>8460</out></marker>
+    <marker><name>09 / 066  深灰样本登场</name><comment>待制 · 无旁白</comment><in>8460</in><out>8550</out></marker>
+    <marker><name>09 / 067  黑蝶贝对照</name><comment>待制 · B [60, 76)</comment><in>8550</in><out>8670</out></marker>
+    <marker><name>09 / 068  固定白光下转动</name><comment>Look01 样片占位 · 无旁白</comment><in>8670</in><out>8850</out></marker>
+    <marker><name>09 / 069  原路转回</name><comment>待制 · B [76, 99)</comment><in>8850</in><out>9030</out></marker>
+    <marker><name>09 / 070  跟踪局部</name><comment>待制 · 无旁白</comment><in>9030</in><out>9120</out></marker>
+    <marker><name>09 / 071  薄层反射</name><comment>待制 · B [99, 128)</comment><in>9120</in><out>9330</out></marker>
+    <marker><name>09 / 072  双角度比较</name><comment>待制 · 无旁白</comment><in>9330</in><out>9450</out></marker>
+    <marker><name>09 / 073  正面底色</name><comment>待制 · B [128, 154)</comment><in>9450</in><out>9630</out></marker>
+    <marker><name>09 / 074  过渡到海域</name><comment>待制 · 无旁白</comment><in>9630</in><out>9690</out></marker>
+    <marker><name>10 / 075  黑蝶贝独立实验</name><comment>待制 · B [154, 173)</comment><in>9690</in><out>9840</out></marker>
+    <marker><name>10 / 076  四组水槽</name><comment>待制 · 无旁白</comment><in>9840</in><out>9900</out></marker>
+    <marker><name>10 / 077  各组温度</name><comment>待制 · B [173, 195)</comment><in>9900</in><out>10080</out></marker>
+    <marker><name>10 / 078  两周进度</name><comment>待制 · 无旁白</comment><in>10080</in><out>10170</out></marker>
+    <marker><name>10 / 079  相对增厚</name><comment>待制 · B [195, 236)</comment><in>10170</in><out>10470</out></marker>
+    <marker><name>10 / 080  保留比较</name><comment>待制 · 无旁白</comment><in>10470</in><out>10530</out></marker>
+    <marker><name>11 / 081  季节变化</name><comment>待制 · B [236, 247)</comment><in>10530</in><out>10620</out></marker>
+    <marker><name>11 / 082  回到样本盘</name><comment>待制 · 无旁白</comment><in>10620</in><out>10680</out></marker>
+    <marker><name>11 / 083  西澳标尺复现</name><comment>待制 · B [247, 268)</comment><in>10680</in><out>10830</out></marker>
+    <marker><name>11 / 084  沿刻度跟拍</name><comment>待制 · 无旁白</comment><in>10830</in><out>10950</out></marker>
+    <marker><name>11 / 085  撤尺</name><comment>待制 · B [268, 292)</comment><in>10950</in><out>11130</out></marker>
+    <marker><name>11 / 086  地理转场</name><comment>待制 · 无旁白</comment><in>11130</in><out>11220</out></marker>
+    <marker><name>12 / 087  东岸样本签</name><comment>待制 · B [292, 319)</comment><in>11220</in><out>11430</out></marker>
+    <marker><name>12 / 088  样本分离</name><comment>待制 · 无旁白</comment><in>11430</in><out>11490</out></marker>
+    <marker><name>12 / 089  移植示意</name><comment>待制 · B [319, 353)</comment><in>11490</in><out>11760</out></marker>
+    <marker><name>12 / 090  囊壁闭合</name><comment>待制 · 无旁白</comment><in>11760</in><out>11820</out></marker>
+    <marker><name>12 / 091  分泌过程</name><comment>待制 · B [353, 371)</comment><in>11820</in><out>11970</out></marker>
+    <marker><name>12 / 092  返回测量</name><comment>待制 · 无旁白</comment><in>11970</in><out>12000</out></marker>
+    <marker><name>12 / 093  生长时间与直径</name><comment>待制 · B [371, 392)</comment><in>12000</in><out>12180</out></marker>
+    <marker><name>13 / 094  切入剖面</name><comment>待制 · 无旁白</comment><in>12180</in><out>12270</out></marker>
+    <marker><name>13 / 095  选取生长纹</name><comment>待制 · B [392, 415)</comment><in>12270</in><out>12450</out></marker>
+    <marker><name>13 / 096  放大</name><comment>待制 · 无旁白</comment><in>12450</in><out>12570</out></marker>
+    <marker><name>13 / 097  片层示意</name><comment>待制 · B [415, 441)</comment><in>12570</in><out>12750</out></marker>
+    <marker><name>13 / 098  沿半径扫过</name><comment>待制 · 无旁白</comment><in>12750</in><out>12840</out></marker>
+    <marker><name>13 / 099  层数与均值</name><comment>待制 · B [441, 472)</comment><in>12840</in><out>13080</out></marker>
+    <marker><name>13 / 100  邻层特写</name><comment>待制 · 无旁白</comment><in>13080</in><out>13170</out></marker>
+    <marker><name>13 / 101  厚薄关系</name><comment>待制 · B [472, 498)</comment><in>13170</in><out>13380</out></marker>
+    <marker><name>13 / 102  退出东岸样本</name><comment>待制 · 无旁白</comment><in>13380</in><out>13440</out></marker>
+    <marker><name>14 / 103  西澳样本扫描</name><comment>待制 · B [498, 519)</comment><in>13440</in><out>13650</out></marker>
+    <marker><name>14 / 104  接近中心</name><comment>待制 · B [519, 529)</comment><in>13650</in><out>13740</out></marker>
+    <marker><name>14 / 105  暂不露出</name><comment>待制 · 无旁白</comment><in>13740</in><out>13800</out></marker>
+    <marker><name>14 / 106  轮廓静观</name><comment>待制 · 无旁白 · 不加字幕、箭头或比例尺</comment><in>13800</in><out>13920</out></marker>
+    <marker><name>14 / 107  揭示尺度</name><comment>待制 · B [529, 551) · 解释最早从本镜开始</comment><in>13920</in><out>14100</out></marker>
+    <marker><name>14 / 108  另一切面</name><comment>待制 · 无旁白</comment><in>14100</in><out>14250</out></marker>
+    <marker><name>14 / 109  退出扫描</name><comment>待制 · B [551, 570)</comment><in>14250</in><out>14400</out></marker>
+    <marker><name>15 / 110  日光回到珠面</name><comment>待制 · 无旁白</comment><in>14400</in><out>14490</out></marker>
+    <marker><name>15 / 111  浅层反射</name><comment>待制 · B [570, 605)</comment><in>14490</in><out>14760</out></marker>
+    <marker><name>15 / 112  金线回返</name><comment>待制 · 无旁白</comment><in>14760</in><out>14910</out></marker>
+    <marker><name>15 / 113  追至新表面</name><comment>待制 · B [605, 624)</comment><in>14910</in><out>15060</out></marker>
+    <marker><name>15 / 114  指尖靠近</name><comment>待制 · 无旁白</comment><in>15060</in><out>15180</out></marker>
+    <marker><name>15 / 115  触及最外层</name><comment>待制 · B [624, 646)</comment><in>15180</in><out>15360</out></marker>
+    <marker><name>15 / 116  海浪收尾</name><comment>待制 · 无旁白</comment><in>15360</in><out>15450</out></marker>
+  </sequence>
+</xmeml>

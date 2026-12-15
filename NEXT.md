@@ -4,9 +4,9 @@
 
 先读[系列制作要求](video/SERIES.md)、[制作能力地图](video/README.md)和 [EP01 任务单](video/episodes/EP01-pearl/README.md)。全系列以 BBC 自然纪录片的叙事品质为标杆，面向 9～12 岁儿童。EP01《珍珠是如何生成的？》v007 已由 Kevin 审稿通过。15 段、1,200 个汉字、计划 8 分 35 秒。个人文件库中 `EP01-Pearl-v007-final.md`、定稿 PDF 和同版无声分镜预演（MP4、HTML）已完成。**付费合成尚未授权。** 整稿预检 2,544 个计费字符，超过单次 2,000 上限。两段候选预检为 1,319 和 1,225，详见任务单，未发起付费请求。[系列规范验证](https://github.com/whisper-wind17/English/actions/runs/49445818821)通过构建、发布校验与 42 项回归测试。
 
-**Look01 写实视觉样片待 Kevin 审核。** 本机 `Output/EP01-pearl/EP01-v007-Look01.mp4`，24 秒无声，含海床开壳、金线外生长、双珠对照与黑珍珠虹彩。工程在 `Projects/EP01-pearl/v007/look01/`。720 帧完整解码通过。全片尚未启动。
+**已按 Kevin 要求启动 v007 制作。** [制作时间线](video/episodes/EP01-pearl/EP01-v007-assembly.xml)以 30 fps 预排 116 个镜头，含 58 个旁白窗口。Look01 四段作为剪辑占位，其他 491 秒尚待制作。时间线已核对帧区间和旁白偏移，尚未在本机剪辑软件导入。样片保存在 `Output/EP01-pearl/EP01-v007-Look01.mp4`。
 
-本次两次自检均通过 D 盘 Projects、Output、Blender 和编解码，另测 OpenCL 通过。Voice 现可读但写入报 WinError 5，须保留 D 盘工作目录并补充 Voice 写权限，再复测全部项目。整稿离线预检未命中，未改收稿文件，新增合成 0 次。
+**所有新制作文件只写 D 盘。** 目标目录 `D:\KloseVideo\Voice`，包括收稿、WAV、时间戳、缓存和锁。旧版 MCP 的收稿与输出固定在 C 盘，不对其调用合成。准备 D 盘部署时 Windows 连接中断。重连后先查本机目录和挂起状态，按能力地图迁移、验证，再按任务单核对授权及分段预检。D 盘项目与渲染在 Look01 阶段通过。新 Voice 路径、MCP 切换及本轮自检均待实测，新增合成 0 次。
 
 ## 英语学习
 
