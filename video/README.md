@@ -2,11 +2,11 @@
 
 [项目进度](../NEXT.md) · [EP01《珍珠的生成》任务单](episodes/EP01-pearl/README.md) · [本机自检](preflight.py)
 
-**从这里接手**　2026-12-14 已有两版珍珠试片。正式 EP01 还在方案阶段。新对话先做本机自检，再交付一份能审定的分镜和旁白。试片成功不代表新对话已经获得 D 盘写权限。
+**从这里接手**　2026-12-15 已完成 [EP01 v002 无声预演与审稿包](episodes/EP01-pearl/README.md)。内容待审，尚未授权合成。D 盘工程及输出目录在新会话中仍拒写。
 
 ## 在 Klose-Learning 新开本地对话
 
-> 启动正式 EP01《珍珠的生成》。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，先给我看完整方案、分镜和解说词。定稿获批前不要调用付费合成。
+> 继续 EP01《珍珠是如何生成的？》v002。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，先核对 v002 审稿包与最新意见，保留已确认的改动。定稿获批前不要调用付费合成。
 
 使用当前电脑的本地对话，工作文件夹包含 `D:\KloseVideo`。通过 GitHub 连接器读取同一个 main 提交即可。无需克隆整个英语仓库。仓库保存流程、自检、各集方案与检查点。本机保存工具、私有文稿、媒体、工程与缓存。没有本机工程时，单靠本仓库无法复建试片。
 
