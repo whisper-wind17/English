@@ -2,9 +2,28 @@
 
 [系列制作要求](../../SERIES.md) · [制作能力地图与本机自检](../../README.md) · [项目检查点](../../../NEXT.md)
 
+## 2026-12-16 · v007 六镜静帧 Look04
+
+**六镜已做内部检查，待 Kevin 视觉审核。** v007 文案已通过。仅展示完整选片，内部测试和诊断图留在工程区。Review01、Look02、Look03 和两段原声均保留。静帧不代表运动或全片质量已经通过。
+
+本机打开 `D:\KloseVideo\Output\EP01-pearl\Look04\EP01-Look04.html`。数字 1–6 选图，点击按原尺寸查看局部，Z 查看焦点，D 放大到 200%，F 全屏。总览为 `EP01-Look04.jpg`。六张 1920 × 1080、16 位 RGB PNG 对应 `D:\KloseVideo\Projects\EP01-pearl\v007\look04\` 下同名 .blend 工程。按审图编号排列，时码沿用 v007。实物参考及使用范围见本机 `references.json`。
+
+| 镜头 | 时码 | 画面依据与边界 |
+| --- | --- | --- |
+| V01-Tide | 00:01 | 从海上斜俯视岸线。分别塑造浪峰、退水泡沫、湿沙水痕与贝壳碎屑。静态波形、折射和焦散近似，未验证水流运动。 |
+| V02-Silverlip | 01:18 | 参照 [NSW 成体特征](https://seashellsofnsw.org.au/Margaritidae/Pages/Pinctada_maxima.htm)、[FAO 图鉴第 186 页](https://www.vliz.be/imisdocs/publications/391449.pdf#page=199)及[左右壳定向](https://www.uky.edu/KGS/fossils/fossil-pelecypoda-Bivalves-parts.php)。背缘平直、腹缘近圆，左壳更凸，较平的右壳前缘有足丝缺刻。壳顶风化，壳缘有叠生鳞片。以物种资料重建，未扫描特定个体。 |
+| V03-Touch | 00:24 | 以 [GIA 图 3](https://www.gia.edu/gems-gemology/spring-2021-internal-structures-of-pinctada-maxima-pearls-from-wild-marine-mollusks)为动作依据。对照手部照片调整甲缘、甲根和皮肤，沿指腹接触范围塑造积液。没有指认 6-1 的位置。 |
+| V04-Oyster | 02:17 | 对照六张实拍开壳食用牡蛎，重做偏心杯形壳体、闭壳肌和鳃。按 [GIA 蚝珠记录](https://www.gia.edu/gems-gemology/fall-2020-labnotes-pearl-discovered-in-edible-oyster)核对非珍珠质珠体三轴 19.54 × 13.26 × 11.57 毫米。原壳未留，餐桌情境为重建。 |
+| V05-Nacre | 04:52 | 另一颗黑蝶贝珍珠，在固定灯光下表现深色珠面的绿粉伴色、局部凹点和柔和反光。光学近似，不用作 6-1 的样本证据。 |
+| V06-PearlSac | 03:39 | 以[大珠母贝组织学研究](https://researchonline.jcu.edu.au/11722/11/JCU_11722_Mamangkey_2009_thesis.pdf#page=130)为参考。连续上皮围住内腔，细胞核位于囊壁内，外侧为连续贝体组织。局部揭开周围组织，金色、细胞数和比例仅供教学。不能据此反推天然珠 6-1 的具体成因。 |
+
+本机 D 盘 Projects、Output、Voice 和 Blender 渲染自检通过。Blender 4.5.17 LTS，Cycles CPU，AgX。原创三维资产与 Look02 局部材质图集沿用并修改。[Blouberg Sunrise 2](https://polyhaven.com/a/blouberg_sunrise_2) 和 [Ferndale Studio 04](https://polyhaven.com/a/ferndale_studio_04) 的 CC0 环境光经采样后打包入相关工程。实物照片仅作参考。
+
+内部检查覆盖 PNG 解码和原尺寸局部、工程回读、贴图打包、输出路径和文件摘要。另查铰合边、俯视、侧视、左右壳隆起与前端缺刻、指腹接触、蚝珠尺寸、珍珠囊背面和两道闭合边界。囊壁内 1,084 个细胞核的顶点逐一复查。结果见工程区 `render-check.json`。审图页做过文件链接和交互逻辑检查。未追加合成，未改配音、文案和时间线。
+
 ## 2026-12-16 · v007 六镜静帧 Look03
 
-**已做内部检查，待 Kevin 审核。** Kevin 希望按自然纪录片写实标准制作，只看完成的选片。Look02 作为历史版本保留。v007 文案已通过，本轮未改 Review01，未追加配音。静帧通过技术检查不代表动态效果或实际观感已经获批。
+**历史版本。由 Look04 接续。** Kevin 希望按自然纪录片写实标准制作，只看完成的选片。Look02 作为历史版本保留。v007 文案已通过，本轮未改 Review01，未追加配音。静帧通过技术检查不代表动态效果或实际观感已经获批。
 
 本机在 `D:\KloseVideo\Output\EP01-pearl\Look03\` 打开 `EP01-Look03.html`，按 1–6 选图，点击放大，F 全屏。每张高清 PNG 对应 `Projects/EP01-pearl/v007/look03/` 里的同名 Blender 工程。制作脚本、纹理和诊断图保存在工程区。
 
@@ -19,7 +38,7 @@
 
 Blender 4.5.17 LTS、Cycles CPU。沿用本地原创三维资产和 Look02 用图像生成工具制作的局部材质图集，参考图未直接用于成片。自检覆盖 D 盘 Projects、Output、Voice 和真实渲染。6 张 1920 × 1080、16 位 RGB PNG 已逐张解码、放大检查。回读 6 个工程时核对相机、贴图打包、输出路径、壳缘开合、蚝珠三轴和珍珠囊内外两面的闭合情况。校验值和记录见本机 `render-check.json`。
 
-审图页已写入，选图、原图与工程链接、缩放及按键逻辑已单独检查。制作总览 JPG 时本机连接中断，未回读总览图。六张 PNG 和工程在中断前已逐一校验，不需重渲。
+审图页已写入，选图、原图与工程链接、缩放及按键逻辑已单独检查。当时制作总览 JPG 时本机连接中断。恢复后已回读总览图。
 
 ## 2026-12-16 · v007 视觉重制 Look02
 

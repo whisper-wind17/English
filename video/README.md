@@ -4,11 +4,11 @@
 
 本系列以 **BBC 自然纪录片的叙事品质** 为标杆，面向 **9～12 岁儿童**。每集先读[系列制作要求](SERIES.md)，用 Markdown 维护主稿，HTML 审稿，定稿后再导出 PDF。
 
-**从这里接手**　2026-12-16 · [EP01 v007 旁白与逐秒分镜](episodes/EP01-pearl/README.md)已通过内容审核，定稿 PDF 及无声分镜预演已完成。D 盘 Projects、Output、Voice 与 Blender 实际渲染已通过自检。D 盘 MCP 已验证。两段旁白各合成一次，已按 Review01 和 Look02 的画面意见重制六个镜头，Look03 静帧待 Kevin 审核。正式提交画面前，先核对实物参考和解剖含义，再看原尺寸特写、接触处及关键背面，回读工程和图片。测试图留在工程区。后续剪辑直接复用现有原声。
+**从这里接手**　2026-12-16 · [EP01 v007 旁白与逐秒分镜](episodes/EP01-pearl/README.md)已通过内容审核，定稿 PDF 及无声分镜预演已完成。D 盘 Projects、Output、Voice 与 Blender 实际渲染已通过自检。D 盘 MCP 已验证。两段旁白各合成一次，已按实物参考重做六个镜头，Look04 静帧待 Kevin 视觉审核。正式提交画面前，先核对实物参考和解剖含义，再看原尺寸特写、接触处及关键背面，回读工程和图片。测试图留在工程区。后续剪辑直接复用现有原声。
 
 ## 在 Klose-Learning 新开本地对话
 
-> 继续 EP01《珍珠是如何生成的？》v007。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/SERIES.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，核对 Look03 的六个静帧与同名 Blender 工程，保留 Review01 和 production01，依据视觉审稿进度继续。两次授权已使用，配音直接复用，勿重跑合成。
+> 继续 EP01《珍珠是如何生成的？》v007。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/SERIES.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，核对 Look04 的六个静帧与同名 Blender 工程，保留 Review01 和 production01，依据视觉审稿进度继续。两次授权已使用，配音直接复用，勿重跑合成。
 
 使用当前电脑的本地对话，工作文件夹包含 `D:\KloseVideo`。通过 GitHub 连接器读取同一个 main 提交即可。无需克隆整个英语仓库。仓库保存流程、自检、各集方案与检查点。个人文件库或本集工作区保存私有文稿。本机保存工具、媒体、工程与缓存。没有本机工程时，单靠本仓库无法复建试片。
 
