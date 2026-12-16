@@ -2,11 +2,11 @@
 
 [系列制作要求](../../SERIES.md) · [制作能力地图与本机自检](../../README.md) · [项目检查点](../../../NEXT.md)
 
-## 2026-12-15 · v007 视觉重制 Look02
+## 2026-12-16 · v007 视觉重制 Look02
 
-**进行中。V01、V02、V05、V06 的高清输出已回读，V04 的高清结果待核实，V03 尚待试渲。** Kevin 审看 Review01 后指出海水、贝类、手指等实体质感粗糙，已同意先做六个静帧。v007 文案保持定稿，Review01 和原始音轨保留，本轮新增合成 0 次。静帧审核与动态镜头验收分开。
+**六个镜头和两张对照稿已渲染并检查，待 Kevin 审核。** Kevin 审看 Review01 后指出海水、贝类、手指等实体质感粗糙，已同意先做六个静帧。v007 文案保持定稿，Review01 和原始音轨保留，本轮新增合成 0 次。静帧审核与动态镜头验收分开。
 
-工程和脚本在本机 `Projects/EP01-pearl/v007/look02/`，高清 PNG 在 `Output/EP01-pearl/Look02/`。工作区断开前，四张高清图已逐张看过缩图，V04 已通过小图构图检查并开始高清渲染。恢复后检查 `f4.log` 尾部、PNG 解码和 .blend 文件，无需重复运行成功的镜头。
+工程和脚本在本机 `Projects/EP01-pearl/v007/look02/`，高清 PNG 在 `Output/EP01-pearl/Look02/`。打开 `EP01-Look02.html`，左右键切换、点击看原尺寸，V02 和 V06 可按 B 对照原稿。默认显示 B 稿。`EP01-Look02.jpg` 为六图预览，每张 PNG 都有同名的 .blend 工程。
 
 | 编号与文件名 | v007 取景时间 | 画面与边界 |
 | --- | --- | --- |
@@ -19,7 +19,12 @@
 
 采用 Blender 4.5.17 LTS 和 Cycles CPU 建模渲染。三维网格、灯光、镜头、程序材质保留在本机。局部表面用本轮生成的纹理图集 `atlas.png`，科学参考见下方 v007 来源。
 
-**续作记录**　V03 和审图页的代码草稿在本轮会话中，断开时尚未写入本机。V03 按 00:22–00:27 的动作定帧，单指从右上方斜入镜。对齐甲床、指甲游离缘、甲沟及指腹，指腹轻微压平，组织下陷且四周稍隆起。用微距斜侧光分离指纹、湿润褶边和反光。复用本地 `make.py` 与 `atlas.png`，先低采样看接触关系和甲缘再做高清图。六张齐备后输出 `EP01-Look02.html` 和 `EP01-Look02.jpg`，回读 PNG、贴图和工程。
+### 2026-12-16 · 两张对照稿与科学边界
+
+- `V02-Silverlip-B` 参考 [FAO 西中太平洋海洋生物图鉴，第 186 页](https://www.vliz.be/imisdocs/publications/391449.pdf#page=199)和 [NSW 贝类图鉴，成年标本图 2](https://www.seashellsofnsw.org.au/Margaritidae/Pages/Pinctada_maxima.htm)。校正轮廓、直铰合边与圆腹缘，压低壳鳞，减少附着物，提高机位。仍是物种外形近似，未用具体个体的测量数据或三维扫描。
+- `V06-PearlSac-B` 改用横切面。原稿外围的红色球团和长线泛指周围组织与细胞外纤维，数量及排布为程序生成。B 稿采用连续组织剖面，金色为囊壁上皮，蓝绿色为囊腔，粉色为周围组织。参考 [Mamangkey 研究图 5.2](https://researchonline.jcu.edu.au/11722/17/JCU_11722_Mamangkey_2009_thesis.pdf#page=128)中养殖大珠母贝的组织切片。未据此推断野生天然珠 6-1 的形成细节。参考图仅用于核对，未作为贴图。
+- V03 已完成。依据 [GIA 野生珍珠研究图 3](https://www.gia.edu/gems-gemology/spring-2021-internal-structures-of-pinctada-maxima-pearls-from-wild-marine-mollusks)重建指腹查找动作，未显示珍珠。V04 已完整回读。恢复工作区后复核 D 盘 Projects、Output、Voice 及 Blender、FFmpeg、ffprobe 通过。
+- 8 张 1920 × 1080、16 位 RGB PNG 完整解码。8 个工程重新打开，核对 Cycles、相机、网格、所用贴图的打包状态和输出文件名，通过。文件摘要见本机 `render-check.json`。审图页已检查本机链接及缩放、切换逻辑。仅交静帧，尚未审核新画面及其运动效果。
 
 ## 2026-12-15 · v007 全片审看版 Review01
 

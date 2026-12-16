@@ -4,7 +4,7 @@
 
 本系列以 **BBC 自然纪录片的叙事品质** 为标杆，面向 **9～12 岁儿童**。每集先读[系列制作要求](SERIES.md)，用 Markdown 维护主稿，HTML 审稿，定稿后再导出 PDF。
 
-**从这里接手**　2026-12-15 · [EP01 v007 旁白与逐秒分镜](episodes/EP01-pearl/README.md)已通过内容审核，定稿 PDF 及无声分镜预演已完成。D 盘 Projects、Output、Voice 与 Blender 实际渲染已通过自检。D 盘 MCP 已验证。两段旁白各合成一次，Review01 已收到画面意见，现转入 Look02。进行中。V01、V02、V05、V06 的高清输出已回读，V04 的高清结果待核实，V03 尚待试渲。后续剪辑直接复用现有原声。
+**从这里接手**　2026-12-16 · [EP01 v007 旁白与逐秒分镜](episodes/EP01-pearl/README.md)已通过内容审核，定稿 PDF 及无声分镜预演已完成。D 盘 Projects、Output、Voice 与 Blender 实际渲染已通过自检。D 盘 MCP 已验证。两段旁白各合成一次，Review01 已收到画面意见，Look02 六个镜头已交审，V02 和 V06 各保留两版，审图页按 B 对照。后续剪辑直接复用现有原声。
 
 ## 在 Klose-Learning 新开本地对话
 

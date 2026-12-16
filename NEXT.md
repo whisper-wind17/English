@@ -1,10 +1,10 @@
 # NEXT — Klose Learning
 
-## 2026-12-15 · 自然科普视频
+## 2026-12-16 · 自然科普视频
 
 先读[系列制作要求](video/SERIES.md)、[制作能力地图](video/README.md)和 [EP01 任务单](video/episodes/EP01-pearl/README.md)。全系列以 BBC 自然纪录片的叙事品质为标杆，面向 9～12 岁儿童。EP01《珍珠是如何生成的？》v007 已由 Kevin 审稿通过。15 段、1,200 个汉字、计划 8 分 35 秒。个人文件库中 `EP01-Pearl-v007-final.md`、定稿 PDF 和同版无声分镜预演（MP4、HTML）已完成。**两次付费合成均已完成。** 01–08 和 09–15 各一次，合计 299.84 秒，回执报告 2,544 个计费字符。授权已用完。后续剪辑复用原声，勿重跑配音入口。
 
-**Look02 · 进行中。V01、V02、V05、V06 的高清输出已回读，V04 的高清结果待核实，V03 尚待试渲。** Kevin 已反馈海水、贝类与手指等模型粗糙，同意先审六个静帧。恢复本机工作区后先核对 `D:\KloseVideo\Output\EP01-pearl\Look02` 和同期工程，按任务单续做。 工程在 `Projects/EP01-pearl/v007/look02/`，不更动原片与旁白。
+**Look02 六个镜头与两张对照稿待 Kevin 审核。** 本机打开 `D:\KloseVideo\Output\EP01-pearl\Look02\EP01-Look02.html`。V02 大珠母贝、V06 珍珠囊默认显示 B 稿，按 B 对照原稿。工程在 `Projects/EP01-pearl/v007/look02/`。8 张 PNG 和 8 个工程回读通过。未改动 Review01 与旁白。
 
 **全片审看版 Review01 保留。** 本机 `D:\KloseVideo\Output\EP01-pearl\EP01-v007-Review01.mp4` 及同名 SRT。1920 × 1080、30 fps、8 分 35 秒，共 15,450 帧，含配音、模拟环境声、原创配乐及中文字幕。MP4 已含字幕，播放时关闭外部字幕以免重叠。文件和制作临时目录只写 D 盘。
 
