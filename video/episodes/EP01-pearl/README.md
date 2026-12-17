@@ -2,9 +2,17 @@
 
 [系列制作要求](../../SERIES.md) · [制作能力地图与本机自检](../../README.md) · [项目检查点](../../../NEXT.md)
 
+## 2026-12-17 · v007 指尖摸索 Touch02
+
+**单镜重制，待 Kevin 审看。** Kevin 指出 Motion01 首段动画感太强。本机打开 `D:\KloseVideo\Projects\EP01-pearl\v007\motion02\Touch02.mp4`。时长 13 秒，对应 v007 的 00:16–00:29。字幕已压入，同目录另存 `Touch02.zh.srt`。原剪辑、Motion01 和两段配音完整保留。
+
+片头保留托贝拇指和壳缘，食指沿褶皱移动，5.90 秒抬手换位时切近景，第二次摸索后短按。参考 [GIA 研究图 3](https://www.gia.edu/gems-gemology/spring-2021-internal-structures-of-pinctada-maxima-pearls-from-wild-marine-mollusks) 的持贝和触摸动作，未使用原图。贝体和托贝拇指用生成纹理，食指在 Blender 中建模。OpenGL 计算指节运动、指腹与三维曲面的接触、组织回弹和局部反光。画面标为情景重建，近景里指甲反光和指腹接触边缘仍显规整。
+
+工程位于 `Projects/EP01-pearl/v007/motion02/`。已回读 Index.blend，检查接触时段、画面边界与剪切点，完整解码 390 帧。1920 × 1080、30 fps、H.264、AAC 双声道，4 条字幕。沿用 Motion01 前 13 秒混音，新增合成 0 次。检查记录见本机 `qa.json` 和 `contact-measure.csv`。本机在执行复制和试播时断开，Output 副本与试播结果待核。以已验证的工程文件为准。
+
 ## 2026-12-17 · v007 三段动态审看 Motion01
 
-**待 Kevin 视觉审核。** Kevin 同意先制作三段动态镜头。打开 `D:\KloseVideo\Output\EP01-pearl\Motion01\EP01-v007-Motion01.mp4`。原片、Look04 和配音均保留，尚未决定重渲整片。三个章节共 35 秒，1920 × 1080，30 fps，H.264、AAC 立体声。中文字幕已压入画面，同目录另有 `EP01-v007-Motion01.zh.srt` 供剪辑使用。
+**首段已另做 Touch02，另两段待审。** 打开 `D:\KloseVideo\Output\EP01-pearl\Motion01\EP01-v007-Motion01.mp4`。原片、Look04 和配音均保留，尚未决定重渲整片。三个章节共 35 秒，1920 × 1080，30 fps，H.264、AAC 立体声。中文字幕已压入画面，同目录另有 `EP01-v007-Motion01.zh.srt` 供剪辑使用。
 
 | 审看版 | v007 正片 | 观察重点 |
 | --- | --- | --- |
