@@ -4,15 +4,11 @@
 
 先读[系列制作要求](video/SERIES.md)、[制作能力地图](video/README.md)和 [EP01 任务单](video/episodes/EP01-pearl/README.md)。全系列以 BBC 自然纪录片的叙事品质为标杆，面向 9～12 岁儿童。EP01《珍珠是如何生成的？》v007 已由 Kevin 审稿通过。15 段、1,200 个汉字、计划 8 分 35 秒。个人文件库中 `EP01-Pearl-v007-final.md`、定稿 PDF 和同版无声分镜预演（MP4、HTML）已完成。**两次付费合成均已完成。** 01–08 和 09–15 各一次，合计 299.84 秒，回执报告 2,544 个计费字符。授权已用完。后续剪辑复用原声，勿重跑配音入口。
 
-**指尖摸索已单独重做，Touch02 待 Kevin 审看。** Motion01 首段动画感太强。打开 `D:\KloseVideo\Projects\EP01-pearl\v007\motion02\Touch02.mp4`，对应 v007 的 00:16–00:29。托贝与贝体使用生成纹理，食指和接触过程为三维重建。工程在 `Projects/EP01-pearl/v007/motion02/`。复用原声和字幕。执行复制与试播时连接中断，输出目录副本待核。
+**全片审看版 Review02 待 Kevin 审看。** 本机打开 `D:\KloseVideo\Output\EP01-pearl\EP01-v007-Review02.mp4`。8 分 35 秒，1080p、30 fps，15 章。画面已有中文字幕，同名 SRT 供剪辑使用。全片采用 Kevin 确认的无人物、无手部方案，旁白中保留“指尖”。开场沿壳缘和外套膜寻找，01:52 绕到贝壳内侧，08:22 从剖面回到珠面。无需再做触摸动画。
 
-**Motion01 原版保留。** 在 `D:\KloseVideo\Output\EP01-pearl\Motion01\EP01-v007-Motion01.mp4` 中，00:13 开壳、00:22 珍珠囊两段待审。尚未替换正片或重渲整片。
+**本版工程**　`D:\KloseVideo\Projects\EP01-pearl\v007\production02\`。以 `shots02.json` 为当前画面分镜，`segments.json` 对应输入片段。29 镜共 116 秒重新渲染，余下 87 镜来自校正母版。全部 15,450 帧比对、音轨校验及 110 条字幕检查通过。Review01、Look04、Motion01 和 Touch02 保留溯源，旧版的手部调度不再适用。
 
-**Look04 六张高清静帧保留供对照。** 本机打开 `D:\KloseVideo\Output\EP01-pearl\Look04\EP01-Look04.html`。按 1–6 选图，点击看原尺寸。工程位于 `Projects/EP01-pearl/v007/look04/`。6 张 16 位 PNG 和 6 个 Cycles 工程已回读，参考及检查记录见 `references.json`、`render-check.json`。大珠母贝依据物种资料重建，珍珠囊是三维教学示意。只交完整选片，未接近纪录片质感的测试稿留在工程区。保留旧版和原声。
-
-**全片审看版 Review01 保留。** 本机 `D:\KloseVideo\Output\EP01-pearl\EP01-v007-Review01.mp4` 及同名 SRT。1920 × 1080、30 fps、8 分 35 秒，共 15,450 帧，含配音、模拟环境声、原创配乐及中文字幕。MP4 已含字幕，播放时关闭外部字幕以免重叠。文件和制作临时目录只写 D 盘。
-
-[EP01 任务单](video/episodes/EP01-pearl/README.md)记录原声、画面、字幕和检查结果。本机 `Projects/EP01-pearl/v007/production01/` 内的镜头表、音轨与剪辑记录供下次修改。[时间线 01](video/episodes/EP01-pearl/EP01-v007-assembly.xml)仅为样片阶段预排，保留溯源。指尖新版、另外两段和其余静帧未经确认，保留原剪辑。未做儿童试映。[系列规范验证](https://github.com/whisper-wind17/English/actions/runs/49445818821)为此前的构建、发布校验与 42 项回归测试记录。
+[EP01 任务单](video/episodes/EP01-pearl/README.md)记录原声、画面、字幕和检查结果。原始配音和剪辑母版仍在 `Projects/EP01-pearl/v007/production01/`。[时间线 01](video/episodes/EP01-pearl/EP01-v007-assembly.xml)仅为样片阶段预排，保留溯源。新版尚未获得视觉确认。未做儿童试映。[系列规范验证](https://github.com/whisper-wind17/English/actions/runs/49445818821)为此前的构建、发布校验与 42 项回归测试记录。
 
 ## 英语学习
 
