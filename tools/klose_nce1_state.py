@@ -67,6 +67,7 @@ def reviewed_state(*, require_allocated=True):
             _check_digest(BASE/f'nce1/learner/{stem}_adjustments.csv',manifest.get('AdjustmentSHA256'))
             sense_rows=read(sense_path);senses={r['SourceItemKey']:r for r in sense_rows}
             if len(senses)!=len(sense_rows):raise SystemExit('Duplicate NCE1 lesson-sense review')
+        # Frozen batch scope, never used as the current learner level.
         for nid,row in proposed.items():
             if row.get('CreatedSource')!=SOURCE_ID or row.get('Status')!='active' or row.get('LearnerProfile')!='klose' or row.get('LearnerLevel')!='4':
                 raise SystemExit(f'NCE1 new identity/profile drift: {nid}')

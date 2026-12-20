@@ -13,6 +13,8 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+from klose_profile import current_learner
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "anki" / "klose"
 MASTER_DIR = BASE / "master"
@@ -32,8 +34,7 @@ LEARNER_REVIEW = REVIEW_DIR / "learner_review.csv"
 STATS = MASTER_DIR / "build_stats.csv"
 CREATED_SOURCE = "klose-grade5-6-current"
 ORIGIN_PREFIX = CREATED_SOURCE + "|"
-PROFILE = "klose"
-LEVEL = "4"
+PROFILE, LEVEL = current_learner()
 SEM = {"上": "upper", "下": "lower"}
 SEM_RANK = {"upper": 0, "lower": 1}
 

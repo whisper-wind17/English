@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from klose_profile import current_learner
+
 BASE = Path(__file__).resolve().parents[1] / "anki/klose"
 DECISIONS = BASE / "learner/admission_decisions.csv"
 
@@ -21,12 +23,12 @@ def unit_fingerprint(row):
 
 
 def admission_decisions():
-    profile = json.loads((BASE / "config/profile.json").read_text())
+    profile, level = current_learner(BASE)
     identities = {r["NoteID"]: r for name in ("note_registry.csv", "note_registry_extensions.csv") for r in read_csv(BASE / "master" / name)}
     result = {}
     for row in read_csv(DECISIONS):
         nid = row.get("NoteID", "").strip()
-        if row.get("LearnerProfile") != profile["learner_profile"] or row.get("LearnerLevel") != str(profile["learner_level"]):
+        if row.get("LearnerProfile") != profile or row.get("LearnerLevel") != level:
             raise SystemExit(f"Admission decision profile/level mismatch: {nid}")
         if nid in result or nid not in identities or identities[nid].get("Status") != "active":
             raise SystemExit(f"Invalid/duplicate admission decision: {nid}")

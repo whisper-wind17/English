@@ -7,3 +7,25 @@ Desktop.ini
 
 # Git
 .git/
+
+# Local learner material and Anki backups stay out of this public repository.
+*.apkg
+*.colpkg
+*.anki2
+*.anki2-*
+*.anki21
+*.anki21b
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.log
+*.py[cod]
+__pycache__/
+.env
+.env.*
+/private/
+/anki/klose/private/
+/anki/klose/feedback/raw/
+/anki/klose/releases/private/
+/anki/klose/**/screenshots/

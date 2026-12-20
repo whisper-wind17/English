@@ -5,13 +5,14 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+from klose_profile import current_learner
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "anki" / "klose"
 MASTER = BASE / "master" / "vocabulary_master.csv"
 ADMISSION = BASE / "learner" / "learning_admission.csv"
 REVIEWED = BASE / "third_party_vocabulary" / "pronunciation" / "reviewed_pronunciations.csv"
-PROFILE = "klose"
-LEVEL = "4"
+PROFILE, LEVEL = current_learner()
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:

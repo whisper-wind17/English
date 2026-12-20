@@ -12,6 +12,8 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+from klose_profile import current_learner
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "anki" / "klose"
 REG = BASE / "master" / "note_registry_extensions.csv"
@@ -46,6 +48,7 @@ def note_num(nid: str) -> int:
 
 
 def main() -> None:
+    profile, level = current_learner()
     active_rows = [
         r for r in read_csv(REG)
         if r.get("CreatedSource", "").strip() == CREATED_SOURCE
@@ -91,7 +94,7 @@ def main() -> None:
     for nid in active:
         target = learner_by_id[nid]
         src = content[nid]
-        if target.get("LearnerProfile", "").strip() != "klose" or target.get("LearnerLevel", "").strip() != "4":
+        if target.get("LearnerProfile", "").strip() != profile or target.get("LearnerLevel", "").strip() != level:
             raise SystemExit(f"Unexpected learner profile/level for {nid}")
         if target.get("PresentationStatus", "").strip() not in {"grade5-6-current-pending", "grade5-6-content-ready"}:
             raise SystemExit(f"Unexpected pre-apply presentation status for {nid}: {target.get('PresentationStatus')!r}")
@@ -108,7 +111,7 @@ def main() -> None:
 
     for nid, src in reuse_content.items():
         target = learner_by_id[nid]
-        if target.get("LearnerProfile", "").strip() != "klose" or target.get("LearnerLevel", "").strip() != "4":
+        if target.get("LearnerProfile", "").strip() != profile or target.get("LearnerLevel", "").strip() != level:
             raise SystemExit(f"Unexpected reused learner profile/level for {nid}")
         target["ExampleSentence"] = src["ExampleSentence"].strip()
         target["ExampleTranslation"] = src["ExampleTranslation"].strip()

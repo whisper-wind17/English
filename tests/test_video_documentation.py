@@ -16,6 +16,15 @@ class VideoDocumentationTests(unittest.TestCase):
                 self.assertIn(BRIEF, set(local_links(doc)))
         self.assertTrue(BRIEF.is_file())
 
+    def test_project_routes_are_reachable(self):
+        for area in ("anki/klose", "video"):
+            for name in ("AGENTS.md", "NEXT.md"):
+                doc = ROOT / area / name
+                self.assertIn(doc, set(local_links(ROOT / name)))
+                for target in local_links(doc):
+                    with self.subTest(doc=doc, target=target):
+                        self.assertTrue(target.is_relative_to(ROOT) and target.exists(), "missing route")
+
     def test_video_links_are_portable(self):
         video = BRIEF.parent
         for doc in (BRIEF, video / "README.md", video / "episodes/EP01-pearl/README.md"):
