@@ -30,13 +30,31 @@ python tools/klose_pipeline.py all --baseline <本轮修改前的commit> --repor
 python -m unittest discover -s tests -v
 ```
 
-`verify` 仅检查当前已生成状态，不能替代变更后的完整 `all`。`all` 会完整重建两次并比较字节一致性；成功后生成 [current.json](../anki/klose/releases/current.json)。发布状态 JSON 分别报告 Build Valid 与 Release Ready；失败返回非零。没有通过 gate 的本地 CSV 不可导入。
+## 命令的边界
 
-PR 使用 base SHA；main push 使用 event.before；本地默认 HEAD^。浅克隆或找不到基线必须补齐 Git 历史，不能跳过检查。历史一次性数量在固定 commit 与 manifest 下校验；当前数量从集合及准入策略推导。
+| 命令 | 读写范围 | 通过条件 |
+| --- | --- | --- |
+| `build` | 写入派生内容，保留未审状态 | 身份、来源、当前配置与构建一致，仍可存在待审项 |
+| `verify` | 在临时目录复制当前输入并重建，只读对比仓库。可将报告输出到仓库外 | 临时重建通过全部发布检查，所有派生文件、报告和清单与工作区逐字节一致 |
+| `all` | 在工作区完整构建两次，生成清单 | 审核、准入、发布、历史保护和复建一致性均通过 |
 
-CI 的 `Build Valid` 与 `Release Ready` 是两个独立检查名。路径覆盖 `tools/**`、`tests/**`、Klose 全部输入和基础 Master；审批不由 CI 自动生成。只有完整 gate 和回归检查通过的 main push 才保存派生产物。
+`verify` 发现过期报告、未重建的模板摘要或清单漂移会失败，且不会修复原件。检查原因后用 `all` 生成正式结果。读取设备状态可单独运行 `python tools/klose_device_status.py`。凭据有效性与设备是否已完成同步分别判断。
 
-`all --persist` 仅用于当前 main 的干净 checkout：重新读取 origin/main，确认未发生并发变化，检查生成文件范围，普通 fast-forward push。远端已前进时失败，必须从新 main 重建；不把旧产物 rebase 到未验证输入上。
+PR 使用 base SHA，main push 使用 event.before，本地默认 HEAD^。本地有未提交变更时可显式传入修改前的提交。保留完整历史，缺失基线、历史事务或设备凭据所引用的提交时，先补齐再验证。
+
+## 学习难度与新卡准入
+
+[profile.json](../anki/klose/config/profile.json) 定义当前学习难度。课程段配置只描述来源与排序。五六年级范围声明、旧批次和审批凭据保留作出决定时的难度。升级时显式迁移当前学习范围、呈现、准入与审核。只改数字会触发一致性检查，不能用覆盖旧审批的方式消除冲突。
+
+新概念全册覆盖与当前准入独立。暂缓时在 [admission_decisions.csv](../anki/klose/learner/admission_decisions.csv) 记录目标、身份指纹、理由、审核人类型和日期。重复义项另须指定仍准入的保留身份。恢复时撤销对应的暂缓决策或改为有效的准入决定，保留 Git 历史。不得删改来源和稳定身份。现有卡片是否已学、是否由家长手动暂停须在设备上核对。
+
+## 自动化与并发
+
+主流程保留 `Build Valid`、`Release Ready` 两个检查，PR 和手动运行只有读取权限。仅涉及视频、根目录进度、首页或说明文档时执行便携测试。英语、共享规则、工作流和测试变化时执行完整构建与回归。人教版基础教材构建生成候选文件，审核后以正常变更合入。
+
+只有通过前两项检查的 main push 可以启动 `Publish validated outputs`。它从干净检出重新执行 `all --persist`，检查 origin/main 仍是同一提交，且变更仅涉及允许的派生产物。并发时拒绝推送，基于新版重新构建。严禁把旧结果 rebase 到新的输入上。
+
+分支保护单独由 GitHub 管理。若要求所有更新经 PR，请将 `all` 自动生成的派生产物随同上游变更一起提交，合并后发布任务会核对无差异。不要绕过保护或手工修补 CSV。
 
 ## Identity migration
 
@@ -48,4 +66,4 @@ Vocabulary 既有身份变更必须在 identity_migrations.csv 追加未用过�
 
 遵守 AGENTS 的 `IMPLEMENTED → VALIDATED → CHECKPOINTED`：最终代码状态完整重建、独立反向验证、状态转换与 diff 范围检查后，记录 NEXT 和对应任务文档。再重复重建一次，确认派生文件无漂移。提交代码不代表设备已导入，也不代表学习效果已验证。
 
-已完成的一次性 Expressions release 与第三方自动批准 workflow 移到 [历史 workflow](archive/workflows/)。其他来源摄取/分配交易工具仍按各自历史范围使用，不属于日常内容维护命令。
+已完成的一次性交易见[历史工作流](archive/workflows/)和[本轮归档](archive/workflows/klose-20261220/)。仅在隔离副本、对应历史版本上按需重放，不将旧脚本重新挂到 main 的日常变更。

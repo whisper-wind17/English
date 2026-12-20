@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+from klose_profile import current_learner
+
 ROOT=Path(__file__).resolve().parents[1]
 K=ROOT/'anki'/'klose'
 TP=K/'third_party_vocabulary'/'learner'
@@ -26,6 +28,7 @@ def write_csv(p, fields, rows):
         w=csv.DictWriter(f,fieldnames=fields,extrasaction='ignore',lineterminator='\n'); w.writeheader(); w.writerows(rows)
 
 def main():
+    profile, level = current_learner()
     candidates=read_csv(CAND)
     if not candidates or len({r['NoteID'] for r in candidates})!=len(candidates): raise SystemExit('Empty/duplicate candidates')
     reviewed=[]
@@ -55,12 +58,12 @@ def main():
             'Word':c['CanonicalWord'].strip(),'British':british,'American':american,'MeaningPrimary':c['MeaningPrimary'].strip(),
             'MeaningRaw':c.get('DefinitionEvidence','').strip(),'FirstSource':'third-party-vocabulary','FirstSourceBook':'external-evidence-corpus',
             'FirstGrade':'','FirstSemester':'','Sources':'third-party-vocabulary','SourceBooks':'third-party-vocabulary::external-evidence-corpus',
-            'Released':'no','Tags':'learner::klose::level::4 source::third-party-vocabulary provenance::external-unverified-edition'
+            'Released':'no','Tags':f'learner::{profile}::level::{level} source::third-party-vocabulary provenance::external-unverified-edition'
         }
         master.append(m); master_by[nid]=m; added_master+=1
         if nid in learner_by: raise SystemExit(f'New third-party Stable Note already exists in learner current: {nid}')
         cr=content[nid]
-        l={'NoteID':nid,'LearnerProfile':'klose','LearnerLevel':'4','PromptHint':'','ExampleSentence':cr['ExampleSentence'].strip(),
+        l={'NoteID':nid,'LearnerProfile':profile,'LearnerLevel':level,'PromptHint':'','ExampleSentence':cr['ExampleSentence'].strip(),
            'ExampleTranslation':cr['ExampleTranslation'].strip(),'PresentationStatus':'model-curated-pending-review','PresentationSource':'third-party-learner-content-v1'}
         learner.append(l); learner_by[nid]=l; added_learner+=1
 
@@ -72,7 +75,7 @@ def main():
     positions={nid:f"{i:06d}" for i,nid in enumerate(ordered,1)}
     changed_adm=0; new_adm=0
     for p in plan:
-        key=(p['LearnerProfile'].strip(),p['LearnerLevel'].strip(),p['NoteID'].strip())
+        key=(profile, level, p['NoteID'].strip())
         cur=adm_by.get(key); nid=key[2]
         stage,tag=states.get(nid,('stage::library',''))
         row={'LearnerProfile':key[0],'LearnerLevel':key[1],'NoteID':nid,'Stage':stage,

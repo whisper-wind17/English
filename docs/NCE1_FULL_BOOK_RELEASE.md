@@ -31,7 +31,7 @@
 
 原始Source SHA、每条SourceFingerprint、独立SourceSenseFingerprint、IdentityFingerprint、冻结批次内容哈希及全册覆盖集合均有校验。日常生成器不分配身份、不批准审核、不操作Anki。
 
-`check_klose_nce1_complete.py`进入发布门禁，要求906条无缺项、目标全部准入且已发布、来源追踪闭合、内容完整、课程位置正确。`validate_nce1_full_transaction.py`是独立事务对账：检查旧身份/旧来源/旧审核/首批数据/Expressions和模板不变，旧展示变更仅限批准集合，四年级前缀不变，暂停目标不误启用。
+2026 年 11 月 2 日发布时全册目标均已准入。此后，`check_klose_nce1_complete.py` 持续核对来源覆盖、目标身份、发布记录、内容完整性和原始课程顺序。当前新卡的准入另按显式决策校验，允许有依据的暂缓与恢复。`validate_nce1_full_transaction.py`是独立事务对账：检查旧身份/旧来源/旧审核/首批数据/Expressions和模板不变，旧展示变更仅限批准集合，四年级前缀不变，暂停目标不误启用。
 
 统一pipeline完整重建和确定性复建、回归及负向测试由最终事务和PR在真实Git历史上执行。验证报告保存在 `anki/klose/review/nce1_reconciliation/full_book_transaction_validation.json`；状态以实际报告和CI结果为准，未通过则不得持久化为完成发布。
 

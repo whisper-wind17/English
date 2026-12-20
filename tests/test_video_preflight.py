@@ -18,6 +18,12 @@ def streams():
     ]}
 
 
+class DefaultLocations(unittest.TestCase):
+    def test_voice_is_under_the_video_root(self):
+        self.assertEqual(probe.VOICE, probe.ROOT / "Voice")
+        self.assertTrue(str(probe.ROOT).startswith("D:"))
+
+
 class VideoPreflightTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

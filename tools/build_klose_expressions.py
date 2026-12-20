@@ -14,6 +14,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from klose_profile import current_learner
+
 from klose_expression_review_fingerprint import VERSION, fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,6 +93,7 @@ def main() -> None:
         if not path.exists():
             raise SystemExit(f"Missing input: {path.relative_to(ROOT)}")
 
+    expected = current_learner()
     registry = keyed(read_csv(REGISTRY), "ExpressionID", "ExpressionID")
     release = keyed(read_csv(RELEASE), "ExpressionID", "release ExpressionID")
     current = keyed(read_csv(CURRENT), "ExpressionID", "learner ExpressionID")
@@ -126,6 +129,8 @@ def main() -> None:
         if not all((rel, cur, adm, rev)):
             raise SystemExit(f"Active Expression missing upstream state: {eid}")
 
+        if any((r["LearnerProfile"], r["LearnerLevel"]) != expected for r in (cur, adm, rev)):
+            raise SystemExit(f"Expression profile migration required: {eid}")
         if rel.get("IdentityStatus", "").strip() != "active":
             raise SystemExit(f"Release registry identity drift: {eid}")
         if adm.get("Status", "").strip() != "allowed":

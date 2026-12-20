@@ -12,6 +12,8 @@ import json
 import re
 from pathlib import Path
 
+from klose_profile import current_learner
+
 from klose_learning_order import format_learning_order
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,8 +30,7 @@ CURRICULUM = BASE / "config" / "curriculum_segments.json"
 OUT = LEARNER / "learning_admission.csv"
 
 FIELDS = ["LearnerProfile", "LearnerLevel", "NoteID", "Stage", "Status", "LearningTag", "LearningOrder", "Reason"]
-PROFILE = "klose"
-LEVEL = "4"
+PROFILE, LEVEL = current_learner()
 HELD_STAGE = "stage::library"
 GRADE4_STAGE = "stage::grade4-current"
 GRADE4_TAG = "learning::klose::grade4"

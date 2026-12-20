@@ -9,6 +9,8 @@ from __future__ import annotations
 import csv, io
 from pathlib import Path
 
+from klose_profile import current_learner
+
 from klose_review_fingerprint import fingerprint
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -38,6 +40,7 @@ def anki_data_count(p):
     return sum(1 for _ in csv.reader(io.StringIO(''.join(data))))
 
 def main():
+    profile, level = current_learner()
     candidates=read_csv(TP/'stable_presentation_candidates.csv')
     cand={r['NoteID']:r for r in candidates}
     new_ids=set(cand)
@@ -83,10 +86,10 @@ def main():
         if not m.get('British','').strip() or not m.get('American','').strip(): ipa_debt+=1
 
         cr=content[nid]
-        if l.get('LearnerProfile')!='klose' or l.get('LearnerLevel')!='4': errors.append(f'{nid}: learner profile/level drift')
+        if l.get('LearnerProfile')!=profile or l.get('LearnerLevel')!=level: errors.append(f'{nid}: learner profile/level drift')
         if l.get('ExampleSentence')!=cr.get('ExampleSentence') or l.get('ExampleTranslation')!=cr.get('ExampleTranslation'): errors.append(f'{nid}: reviewed content drift')
         if l.get('PresentationSource')!='third-party-learner-content-v1': errors.append(f'{nid}: presentation source drift')
-        rr=rb.get(('klose','4',nid))
+        rr=rb.get((profile, level, nid))
         if rr is None or not rr.get('ContentFingerprint','').strip():
             errors.append(f'{nid}: missing fingerprint-bound review row')
         else:
@@ -99,10 +102,10 @@ def main():
 
     plan=read_csv(TP/'stable_learning_admission_plan.csv')
     from check_klose_release_ready import load_and_validate_admission
-    load_and_validate_admission('klose', '4', release_ids)
+    load_and_validate_admission(profile, level, release_ids)
     preserve=sum(p.get('AdmissionAction')=='preserve-allowed' for p in plan)
     mutated=len(plan)-preserve
-    allowed=[r for r in admission if r.get('LearnerProfile')=='klose' and r.get('LearnerLevel')=='4' and r.get('Status')=='allowed']
+    allowed=[r for r in admission if r.get('LearnerProfile')==profile and r.get('LearnerLevel')==level and r.get('Status')=='allowed']
     orders=[r.get('LearningOrder','') for r in allowed]
     expected_orders=[f'{i:06d}' for i in range(1,len(allowed)+1)]
     if sorted(orders)!=expected_orders: errors.append(f'allowed LearningOrder is not unique/continuous 000001..{len(allowed):06d}')

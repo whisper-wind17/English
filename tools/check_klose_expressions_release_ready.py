@@ -14,6 +14,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from klose_profile import current_learner
+
 from klose_expression_review_fingerprint import VERSION, fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -156,7 +158,7 @@ def main() -> None:
     scope = json.loads(SCOPE.read_text(encoding="utf-8"))
     if scope.get("ScopeStatus") != "accepted" or scope.get("StableIdentityAllocationAuthorized") is not True:
         fail("Grade 5-6 Expression learning scope is not accepted/authorized")
-    if scope.get("LearnerProfile") != "klose" or str(scope.get("LearnerLevel")) != "4":
+    if (scope.get("LearnerProfile"), str(scope.get("LearnerLevel"))) != current_learner():
         fail("Grade 5-6 Expression learning scope profile/level drift")
 
     registry = keyed(read_csv(REGISTRY), "ExpressionID", "ExpressionID")
@@ -314,6 +316,7 @@ def main() -> None:
 
     from klose_expression_review_state import approval_keys, has_approval
     receipt_keys = approval_keys()
+    expected = current_learner()
     for eid in sorted(ids):
         identity = registry[eid]
         rel = release[eid]
@@ -333,6 +336,8 @@ def main() -> None:
         if identity.get("CreatedFromOccurrence", "").strip() not in mapped.get(eid, []):
             fail(f"CreatedFromOccurrence is not confirmed-mapped: {eid}")
 
+        if (cur.get("LearnerProfile"), cur.get("LearnerLevel")) != expected:
+            fail(f"learner profile/level drift: {eid}")
         status = adm.get("Status", "").strip()
         if status not in {"allowed", "held"}:
             fail(f"invalid Expression admission: {eid}")
@@ -346,8 +351,6 @@ def main() -> None:
             if rev.get("FingerprintVersion") != VERSION or rev.get("Fingerprint") != fingerprint(cur):
                 fail(f"held Expression review sync is stale: {eid}")
             continue
-        if cur.get("LearnerProfile", "").strip() != "klose" or cur.get("LearnerLevel", "").strip() != "4":
-            fail(f"learner profile/level drift: {eid}")
         stage = adm.get("Stage", "").strip()
         tag = adm.get("LearningTag", "").strip()
         if stage not in STAGE_TAG or tag != STAGE_TAG[stage]:

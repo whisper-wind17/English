@@ -13,6 +13,8 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from klose_profile import current_learner
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "anki" / "klose"
 MASTER = BASE / "master"
@@ -225,7 +227,7 @@ def main() -> None:
     if not expected_current:
         fail("derived textbook curriculum is empty")
     from check_klose_release_ready import load_and_validate_admission
-    admission_by_id = load_and_validate_admission("klose", "4", release_ids)
+    admission_by_id = load_and_validate_admission(*current_learner(), release_ids)
     from klose_nce1_state import reviewed_state
     _, nce_decisions, _ = reviewed_state()
     nce_ids = {r["NoteID"] for r in nce_decisions.values()}

@@ -8,7 +8,7 @@ import sys
 
 
 ROOT = Path(r"D:\KloseVideo")
-VOICE = Path(r"C:\workspace\Klose_Tools\Voice")
+VOICE = ROOT / "Voice"
 BLENDER = ROOT / "Tools/Blender-4.5.17/blender.exe"
 PILOT = ROOT / "Projects/Klose_Pearl_Blender/Klose_pearl.blend"
 

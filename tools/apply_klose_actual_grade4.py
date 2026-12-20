@@ -16,6 +16,8 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+from klose_profile import current_learner
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "anki" / "klose"
 MASTER_DIR = BASE / "master"
@@ -35,8 +37,7 @@ STATS = MASTER_DIR / "build_stats.csv"
 
 SOURCE_ID = "rj_start1"
 SOURCE_EDITION = "klose-current"
-LEARNER_PROFILE = "klose"
-LEARNER_LEVEL = "4"
+LEARNER_PROFILE, LEARNER_LEVEL = current_learner()
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:

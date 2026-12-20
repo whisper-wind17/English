@@ -1,6 +1,6 @@
 # Klose 自然科普视频制作能力地图
 
-[系列制作要求](SERIES.md) · [项目进度](../NEXT.md) · [EP01《珍珠的生成》任务单](episodes/EP01-pearl/README.md) · [本机自检](preflight.py)
+[系列制作要求](SERIES.md) · [视频进度](NEXT.md) · [EP01《珍珠的生成》任务单](episodes/EP01-pearl/README.md) · [本机自检](preflight.py)
 
 本系列以 **BBC 自然纪录片的叙事品质** 为标杆，面向 **9～12 岁儿童**。每集先读[系列制作要求](SERIES.md)，用 Markdown 维护主稿，HTML 审稿，定稿后再导出 PDF。
 
@@ -8,19 +8,19 @@
 
 ## 在 Klose-Learning 新开本地对话
 
-> 继续 EP01《珍珠是如何生成的？》v007。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/SERIES.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，先看 EP01 任务单和 Review03，按 production03 的 shots03.json 核对剪辑，按 sources.md 区分实拍、研究资料和三维示意。全片不展示人物或手部，保留原文中“指尖”的叙述，保留旧版工程和媒体，依据视觉审稿进度继续。两次授权已使用，配音直接复用，勿重跑合成。
+> 继续 EP01《珍珠是如何生成的？》v007。读取 https://github.com/whisper-wind17/English 的 main，依次查看 AGENTS.md、NEXT.md、video/AGENTS.md、video/NEXT.md、video/SERIES.md、video/README.md 和 EP01 任务单。按能力地图在本机自检，先看 EP01 任务单和 Review03，按 production03 的 shots03.json 核对剪辑，按 sources.md 区分实拍、研究资料和三维示意。全片不展示人物或手部，保留原文中“指尖”的叙述，保留旧版工程和媒体，依据视觉审稿进度继续。两次授权已使用，配音直接复用，勿重跑合成。
 
 使用当前电脑的本地对话，工作文件夹包含 `D:\KloseVideo`。通过 GitHub 连接器读取同一个 main 提交即可。无需克隆整个英语仓库。仓库保存流程、自检、各集方案与检查点。个人文件库或本集工作区保存私有文稿。本机保存工具、媒体、工程与缓存。没有本机工程时，单靠本仓库无法复建试片。
 
 ## 本机自检 · 无需调用百炼
 
-只使用 D 盘的工程、输出、Voice 和临时工作区。仓库中 [preflight.py](preflight.py) 的旧默认值指向 C 盘 Voice，直接运行会在那里尝试创建测试文件。先在 D 盘建立 Voice、Temp。在含有该脚本的 D 盘目录下运行下面的命令，显式传入本次配音目录。退出码与 Voice 单项都要检查。
+只使用 D 盘的工程、输出、Voice 和临时工作区。[preflight.py](preflight.py) 默认使用 `D:\KloseVideo\Voice`。先在 D 盘建立 Voice、Temp，在含有该脚本的 D 盘目录下运行以下命令。退出码与 Voice 单项都要检查。
 
 ```powershell
 $env:TEMP = 'D:\KloseVideo\Temp'
 $env:TMP = $env:TEMP
 $env:TMPDIR = $env:TEMP
-python -B -X utf8 -c "import preflight as p, sys; p.VOICE=p.ROOT/'Voice'; sys.exit(p.main())"
+python -B -X utf8 preflight.py
 ```
 
 脚本在 `Projects`、`Output` 和 `Voice` 各建随机子目录，测试写入、改名、回读和清理。前两处通过才会只读加载试片场景，将第 120 帧缩小渲染并封装成 0.5 秒静音 MP4，检查 15 帧、编码、时长和完整解码。不会覆盖场景、原声或成片。
@@ -78,4 +78,4 @@ try {
 
 ## 每集结束时
 
-在 `video/episodes/<集号>-<主题>/` 留下方案、来源、版本、批准状态、实际新增合成次数、相对资产路径与质检结论，更新 [NEXT.md](../NEXT.md)。Git 中不保存音视频、渲染缓存、私有凭据或整机配置。正式视频制作与英语词库发布、Anki 同步互相独立。
+在 `video/episodes/<集号>-<主题>/` 留下方案、来源、版本、批准状态、实际新增合成次数、相对资产路径与质检结论，更新 [视频进度](NEXT.md)。Git 中不保存音视频、渲染缓存、私有凭据或整机配置。正式视频制作与英语词库发布、Anki 同步互相独立。

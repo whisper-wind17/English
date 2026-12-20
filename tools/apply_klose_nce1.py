@@ -1,7 +1,7 @@
 """Derive NCE1 Master/Learner/provenance from reviewed persistent identities."""
 from __future__ import annotations
 import csv
-from collections import defaultdict
+from klose_profile import current_learner
 from klose_nce1_state import BASE, SOURCE_ID, EDITION, read, reviewed_state
 
 def write(path, fields, rows):
@@ -13,6 +13,7 @@ def pipe(value, item):
     return "|".join(dict.fromkeys([p for p in value.split("|") if p] + [item]))
 
 def main():
+    profile, level = current_learner()
     source, decisions, proposed = reviewed_state()
     by_order = {int(r["CurriculumOrder"]): r for r in source}
     master_path = BASE / "master/vocabulary_master.csv"; learner_path = BASE / "learner/current.csv"
@@ -28,9 +29,10 @@ def main():
         m.update(Word=row["CanonicalWord"], MeaningRaw=src["Meaning"], FirstSource=SOURCE_ID,
                  FirstSourceBook=EDITION+"::Book1", FirstGrade="", FirstSemester="", Sources=SOURCE_ID,
                  SourceBooks=SOURCE_ID+"::"+EDITION+"::Book1", Released="no",
-                 Tags="source::"+SOURCE_ID+" learner::klose::level::4")
+                 Tags=f"source::{SOURCE_ID} learner::{profile}::level::{level}")
         l = dict.fromkeys(lf, "")
         l.update({k:row[k] for k in ("NoteID", "LearnerProfile", "LearnerLevel", "ExampleSentence", "ExampleTranslation")})
+        l.update(LearnerProfile=profile, LearnerLevel=level)
         l.update(PresentationStatus="nce1-curated-pending-review", PresentationSource=("nce1:batch001" if int(row["Order"])<=150 else "nce1:full-book-reviewed"))
         master.append(m); learner.append(l); mb[nid]=m; lb[nid]=l
     occurrences_path = BASE / "master/source_occurrences.csv"

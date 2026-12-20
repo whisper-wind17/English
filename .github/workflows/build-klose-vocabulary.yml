@@ -3,20 +3,8 @@ name: Build Klose Vocabulary
 on:
   push:
     branches: [main]
-    paths:
-      - 'tools/**'
-      - 'tests/**'
-      - 'anki/klose/**'
-      - 'anki/人教版一年级起点/master/**'
-      - '.github/workflows/build-klose-vocabulary.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'tools/**'
-      - 'tests/**'
-      - 'anki/klose/**'
-      - 'anki/人教版一年级起点/master/**'
-      - '.github/workflows/build-klose-vocabulary.yml'
   workflow_dispatch:
 
 permissions:
@@ -34,17 +22,32 @@ jobs:
   build-valid:
     name: Build Valid
     runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.scope.outputs.full }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Select checks without skipping the PR status
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse --verify "$KLOSE_BASE_COMMIT^{commit}" >/dev/null
+          if [[ "$GITHUB_EVENT_NAME" != workflow_dispatch ]] && git diff --quiet "$KLOSE_BASE_COMMIT" HEAD -- . ':!video/**' ':!NEXT.md' ':!README.md' ':!docs/*.md'; then
+            echo 'full=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'full=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Build current upstream state
+        if: steps.scope.outputs.full == 'true'
         run: python tools/klose_pipeline.py build --report "$RUNNER_TEMP/klose-build.json"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.scope.outputs.full == 'true'
         with:
           name: build-status
           path: ${{ runner.temp }}/klose-build.json
@@ -52,6 +55,34 @@ jobs:
   release-ready:
     name: Release Ready
     needs: build-valid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate complete release at the checked-out commit
+        if: needs.build-valid.outputs.full == 'true'
+        run: python tools/klose_pipeline.py all --report "$RUNNER_TEMP/klose-release.json"
+      - name: Regression and adversarial state checks
+        if: needs.build-valid.outputs.full == 'true'
+        run: python -m unittest discover -s tests -v
+      - name: Portable video and navigation tests
+        if: needs.build-valid.outputs.full == 'false'
+        run: python -m unittest discover -s tests -p 'test_video*.py' -v
+      - uses: actions/upload-artifact@v4
+        if: always() && needs.build-valid.outputs.full == 'true'
+        with:
+          name: release-status
+          path: ${{ runner.temp }}/klose-release.json
+
+  persist:
+    name: Publish validated outputs
+    needs: [build-valid, release-ready]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.build-valid.outputs.full == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -62,18 +93,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate complete release at the checked-out commit
-        run: python tools/klose_pipeline.py all --report "$RUNNER_TEMP/klose-release.json"
-      - name: Regression and adversarial state checks
-        run: python -m unittest discover -s tests -v
-      - name: Validate and persist on main, fast-forward only
-        if: github.event_name == 'push'
+      - name: Rebuild and persist only on the validated main revision
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python tools/klose_pipeline.py all --persist --report "$RUNNER_TEMP/klose-release.json"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: release-status
-          path: ${{ runner.temp }}/klose-release.json
+          python tools/klose_pipeline.py all --persist

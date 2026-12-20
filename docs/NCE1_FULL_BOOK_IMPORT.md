@@ -2,6 +2,8 @@
 
 本包的 `Klose_Vocabulary_NCE1_Full_anki-import.csv` 是现有Klose Vocabulary的完整更新文件，含3,226条笔记，**不是另建一个新牌组或另建同名词笔记**。全册词表CSV仅供查看，不用于导入。
 
+> 本文记录 2026 年 11 月 2 日的导入。后续更新按[当前导入流程](ANKI_CURRENT_RELEASE_IMPORT.md)分卡组判断。
+
 ## 导入
 
 先同步当前设备并导出Collection备份（含学习调度）。在Anki Desktop导入正式CSV，选择已有 `Klose Vocabulary` 类型和 `Klose-English::Vocabulary` 牌组；以第一字段 `NoteID` 匹配并更新已有笔记，不选择把匹配项也作为新笔记加入。沿用文件中的字段顺序和标签列，UserMemo不要映射，不改笔记类型或卡片模板。
@@ -12,7 +14,7 @@
 
 ## 准入与新卡顺序
 
-只对 `Klose Vocabulary` 中当前allowed、未暂停、仍为New的卡重排。可沿用项目SOP的学习标签范围筛选；核对LearningOrder非空后按六位LearningOrder升序排序，再Reposition：Start=1、Step=1、Randomize关闭、Shift existing开启。不要对Learning或Review卡操作，不使用Forget，不改FSRS参数。
+只对 `Klose Vocabulary` 中当前allowed、未暂停、仍为New的卡重排。按当前准入表核对稳定 ID，标签只作筛选辅助。核对 LearningOrder 非空后按六位LearningOrder升序排序，再Reposition：Start=1、Step=1、Randomize关闭、Shift existing开启。不要对Learning或Review卡操作，不使用Forget，不改FSRS参数。
 
 目标课程顺序：四年级上 → 四年级下 → 新概念一 → 五年级上 → 五年级下 → 六年级上 → 六年级下 → 第三方。已在四年级出现的相同目标不在新概念段重复。
 

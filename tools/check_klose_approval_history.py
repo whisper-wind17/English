@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import subprocess
 from pathlib import Path
 
@@ -26,6 +27,14 @@ def main():
         path = ROOT / name
         if not path.exists() or path.read_bytes() != historical(ref, name):
             raise SystemExit(f"Immutable historical approval/manifest changed: {name}")
+    ledger_path = "anki/klose/releases/device_receipts.json"
+    if ledger_path in paths:
+        old_ledger = json.loads(historical(ref, ledger_path))
+        now_ledger = json.loads((ROOT / ledger_path).read_bytes())
+        previous = old_ledger.get("receipts", [])
+        if (old_ledger.get("historical_confirmations") != now_ledger.get("historical_confirmations")
+                or now_ledger.get("receipts", [])[:len(previous)] != previous):
+            raise SystemExit("Device confirmations are append-only")
     migration_name = "anki/klose/master/identity_migrations.csv"
     old_migrations = list(csv.DictReader(io.StringIO(historical(ref, migration_name).decode("utf-8-sig"))))
     with (ROOT / migration_name).open(encoding="utf-8-sig", newline="") as handle:

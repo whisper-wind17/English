@@ -26,6 +26,9 @@ def main():
         admission = rows(base / 'learner/learning_admission.csv')
         review = rows(base / 'learner/presentation_review_registry.csv')
         artifact = base / 'publish/anki-import.csv'
+        templates = {p.name: digest(p) for p in sorted((base / 'anki').glob('*')) if p.suffix in {'.html', '.css'}}
+        if not {'card_back.html', 'card_front.html', 'styling.css'} <= templates.keys():
+            raise SystemExit(f"Release blocked: missing {name} card template or stylesheet")
         ids = {r[key] for r in study}
         allowed = [r for r in admission if r['Status'] == 'allowed']
         result[name] = {
@@ -37,7 +40,7 @@ def main():
             'note_type': 'Klose Vocabulary' if name == 'vocabulary' else 'Klose Expression',
             'deck': 'Klose-English::Vocabulary' if name == 'vocabulary' else 'Klose-English::Expressions',
             'columns': list(study[0]) if study else [],
-            'template_sha256': {p.name: digest(p) for p in sorted((base / 'anki').glob('*')) if p.suffix in {'.html', '.css'}},
+            'template_sha256': templates,
         }
     payload = json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
     result['release_id'] = hashlib.sha256(payload.encode()).hexdigest()

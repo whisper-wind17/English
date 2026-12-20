@@ -68,8 +68,8 @@ class ReviewedNCE1Batch(unittest.TestCase):
             with self.assertRaises(SystemExit):nce.reviewed_state()
 
     def test_current_order_preserves_grade4_prefix_and_reuses_promoted_tp(self):
-        from klose_current_policy import read_csv
-        ordered,states=curriculum.current_curriculum_ordered_note_ids()
+        # Frozen course positions precede individual holds.
+        ordered,states=curriculum.textbook_curriculum()
         old,old_state=curriculum.textbook_curriculum(include_nce1=False)
         g4=[n for n in old if old_state[n][0]=='stage::grade4-current']
         self.assertEqual(ordered[:len(g4)],g4)
@@ -82,7 +82,8 @@ class ReviewedNCE1Batch(unittest.TestCase):
         self.assertEqual(len(ordered),len(set(ordered)))
         self.assertEqual(states['KV002159'][0],'stage::nce1-current')
         self.assertEqual(ordered.count('KV002159'),1)
-        self.assertNotIn('KV002569',ordered)  # historical held duplicate stays held
+        admitted,_=curriculum.current_curriculum_ordered_note_ids()
+        self.assertNotIn('KV002569',admitted)  # historical held duplicate stays held
 
     def test_approval_remains_separate_from_generation(self):
         source=(ROOT/'tools/apply_klose_nce1.py').read_text()

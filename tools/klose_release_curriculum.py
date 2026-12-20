@@ -126,6 +126,7 @@ def current_curriculum_ordered_note_ids() -> tuple[list[str], dict[str, tuple[st
     if not plan:
         raise SystemExit("Release blocked: empty third-party admission plan")
     by_id: dict[str, dict[str, str]] = {}
+    # Validate the frozen allocation separately from the active learner profile.
     for row in plan:
         nid = row.get("NoteID", "").strip()
         if not nid or nid in by_id:
