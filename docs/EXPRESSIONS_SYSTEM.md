@@ -2,7 +2,7 @@
 
 本文定义 Klose 从小学延续到高中、大学的长期 Expressions 学习系统。目标不是保存教材句子，而是把高价值英语表达稳定转化为可主动调用的语言能力。
 
-动态状态以根目录 `NEXT.md` 和 `releases/current.json` 为准。真实 pilot 观察见 [学习反馈](LEARNING_FEEDBACK.md)。
+动态状态见[英语进度](../anki/klose/NEXT.md)和[发布清单](../anki/klose/releases/current.json)。真实 pilot 观察见 [学习反馈](LEARNING_FEEDBACK.md)。
 
 日常维护以 `expressions/learner/current.csv` 为持久呈现输入，统一运行 `klose_pipeline.py`；内容变更先失效为 pending，再由独立审核 CSV 显式批准。日常 CI 不重跑一次性 materialize/refine，也不自动审批。历史 identity、审核凭据受 Git 基线保护；详见 [变更流程](CHANGE_WORKFLOW.md)。
 
@@ -527,4 +527,4 @@ Stage A
 
 这一演进只修改 Learner Presentation，不修改 Stable ExpressionID，也不重建 Anki 学习历史。
 
-Pilot 的具体批次、LearningOrder、New/day 和评估状态以 `NEXT.md` 为准。
+批次见[英语学习进度](../anki/klose/NEXT.md)。LearningOrder 读取 Expressions 准入表，实际 New/day 和复习状态以 Anki 为准。学习效果等待家长提供观察记录。

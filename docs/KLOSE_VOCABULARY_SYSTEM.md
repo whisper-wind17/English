@@ -1,6 +1,6 @@
 # Klose Vocabulary System
 
-> 本文定义 Klose 长期英语词汇学习系统的核心架构。动态状态、blocker 和下一步不写死在本文，统一读取根目录 `NEXT.md`。
+> 本文定义 Klose 长期英语词汇学习系统的核心架构。动态状态、blocker 和下一步不写死在本文，统一读取[英语学习进度](../anki/klose/NEXT.md)。
 
 相关 SOP：
 
@@ -323,43 +323,9 @@ Vocabulary Note Type：
 Klose Vocabulary
 ```
 
-字段：
+字段顺序和模板以 [Vocabulary 卡片契约](../anki/klose/anki/README.md) 为准。第一字段是 NoteID。CSV 的 Tags 列映射到 Anki 标签，本地 UserMemo 不从 CSV 导入。
 
-```text
-NoteID
-CanonicalWord
-Word
-British
-American
-MeaningPrimary
-ExampleSentence
-ExampleTranslation
-LearnerLevel
-Sources
-SourceBooks
-UserMemo
-```
-
-只保留一个 Card Type：
-
-```text
-Recognition
-```
-
-因此：
-
-```text
-1 Note = 1 Card
-```
-
-当前 Card 逻辑：
-
-```text
-Front: Word only
-Back: FrontSide + Word TTS + UK/US IPA + Meaning + Example + Translation
-```
-
-Card Template / CSS 在 `anki/klose/anki/`。显示变化不改变 NoteID 或 FSRS state。
+每条笔记只有一张 Recognition 卡。正面显示 Word，有歧义时才显示非空 PromptHint。答案面播放单词读音，展示音标、核心释义及双语例句。LearningOrder 只负责新卡排序，不向孩子展示，也不改变内容审核指纹。
 
 Suspend 只用于尚未学习的 New Cards 准入控制；一旦进入 Learning/Review，后续 source/stage 变化不能随意重新 Suspend。
 
@@ -382,16 +348,7 @@ Suspend 只用于尚未学习的 New Cards 准入控制；一旦进入 Learning/
 - deterministic build；
 - CI / release readiness 成功。
 
-执行入口：
-
-```text
-tools/check_klose_persistent_state.py
-tools/build_klose_vocabulary.py
-tools/apply_klose_learner_overrides.py
-tools/sync_klose_learner_review_registry.py
-tools/check_klose_learner.py
-tools/check_klose_release_ready.py
-```
+执行入口为 [日常变更与发布](CHANGE_WORKFLOW.md) 中的统一流水线。单独执行某个生成脚本不能证明发布完成。
 
 ---
 
@@ -399,10 +356,10 @@ tools/check_klose_release_ready.py
 
 不要在本架构文档中把某个历史 baseline 永久写成“当前正式状态”。
 
-- 当前 blocker / work order：根目录 `NEXT.md`；
+- 当前任务与阻断项见[英语学习进度](../anki/klose/NEXT.md)；
 - Klose 实际教材 reconciliation：`anki/klose/source_reference/`；
 - 首次 Anki 导入的历史实操记录：`docs/ANKI_FIRST_IMPORT_GUIDE.md`。
 
 过去已经完成的 baseline 和导入结果仍可作为审计历史，但如果后续发现 Source Fact 错误，应按 reconciliation / migration 修正，而不是因为“曾通过旧 release gate”就继续视为当前可学习状态。
 
-详细执行规则以根目录 `AGENTS.md` 为准。
+详细执行规则见[项目规则](../AGENTS.md)与[英语学习规则](../anki/klose/AGENTS.md)。

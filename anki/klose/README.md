@@ -1,6 +1,6 @@
 # Klose 数据区
 
-当前状态见根目录 [NEXT](../../NEXT.md)，统一入口见 [README](../../README.md)。
+当前状态见[英语学习进度](NEXT.md)，编辑规则见[英语学习规则](AGENTS.md)，统一入口见 [README](../../README.md)。
 
 | 区域 | 职责 |
 | --- | --- |
