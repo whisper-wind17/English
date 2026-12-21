@@ -14,7 +14,8 @@
 | 情况 | 处理 |
 | --- | --- |
 | 已确认导入，CSV 和模板均未变化 | 沿用已确认的卡组，无需因另一个卡组更新而重复导入 |
-| CSV 摘要变化 | 核对变化后更新对应卡组，即使笔记总数相同也要检查 |
+| 仅 CSV 摘要变化 | 核对变化后更新对应卡组，即使笔记总数相同也要检查 |
+| CSV 和模板同时变化 | 在原有 Note Type 中更新有变动的模板，再按稳定 ID 导入。只导入 CSV 不会更新模板 |
 | 仅模板变化 | 在现有 Note Type 原地更新相应模板或样式，保留 Card 身份 |
 | 没有对应凭据或设备本地状态不明 | 先核实版本、已有笔记和同步状态，不推断已完成 |
 
@@ -27,6 +28,12 @@
 4. 按 CSV `#columns` 映射字段。Vocabulary 最后一列 Tags → Anki Tags；UserMemo → Nothing / 不映射。Expressions 按其 12 列契约映射，UserMemo 同样不覆盖。
 
 字段顺序和正反面行为以 [Vocabulary 卡片契约](../anki/klose/anki/README.md) 和 [Expressions 卡片契约](../anki/klose/expressions/anki/README.md) 为准。CSV 的 Tags 映射到 Anki 标签，不映射到本地 UserMemo。LearningOrder 按字段名核对，避免凭界面序号猜测。
+
+## Expressions 正面更新
+
+从旧版常显提示迁移时，备份后先在已有的 `Klose Expression` → `Production` 中，用[正面模板](../anki/klose/expressions/anki/card_front.html)的全部源码替换 Front Template。背面和样式沿用原件。再导入同一发布的 [Expressions CSV](../anki/klose/expressions/publish/anki-import.csv)，勿选同名词汇文件。只更新题面时不重排卡片。
+
+抽查时看三种情况。KE000155 不应提前显示比较级和物主代词。KE000091 应先显示邀请喝果汁的英语问句，可展开中文意思。KE000124 展开对方的话后，兵马俑的英文名仍应收起。清单的 `prompt_hint_nonempty` 包含对话释义，不能直接当作关键词卡数。
 
 ## 导入和新卡准入
 

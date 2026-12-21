@@ -1,5 +1,41 @@
-<div class="expression-card">
-  <div class="function-label">{{FunctionLabel}}</div>
+<div class="expression-card" id="expression-front">
+  <div class="function-label">用英语说</div>
   <div class="prompt">{{Prompt}}</div>
-  {{#PromptHint}}<div class="prompt-hint">{{PromptHint}}</div>{{/PromptHint}}
+  {{#PromptHint}}
+  <details class="prompt-hint">
+    <summary style="cursor: pointer; padding: 8px 0">看提示</summary>
+    <div>{{PromptHint}}</div>
+  </details>
+  {{/PromptHint}}
 </div>
+<script>
+  (function () {
+    // The plain text stays usable with a single closed hint even without JS.
+    var front = document.getElementById('expression-front');
+    var prompt = front.querySelector('.prompt');
+    var dialogue = prompt.textContent.match(/^(对方说：“[^”]+”)　(.+)$/);
+    if (dialogue) {
+      front.querySelector('.function-label').textContent = dialogue[1];
+      prompt.textContent = dialogue[2];
+    }
+
+    var hint = front.querySelector('details');
+    if (!hint) return;
+    var content = hint.querySelector('div');
+    var parts = content.textContent.split('　词语：');
+    if (parts.length === 2) {
+      // Looking up the other speaker's meaning must not reveal the word.
+      var word = hint.cloneNode(true);
+      word.querySelector('summary').textContent = '看关键词';
+      word.querySelector('div').textContent = parts[1];
+      content.textContent = parts[0];
+      front.appendChild(word);
+    }
+    if (parts[0].startsWith('对方说的是“')) {
+      hint.querySelector('summary').textContent = '这句话是什么意思？';
+    } else if (parts[0].startsWith('词语：')) {
+      hint.querySelector('summary').textContent = '看关键词';
+      content.textContent = parts[0].slice(3);
+    }
+  })();
+</script>

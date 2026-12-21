@@ -77,6 +77,28 @@ def fail(msg: str) -> None:
     raise SystemExit(f"Release blocked: {msg}")
 
 
+def check_front(prompt: str, hint: str, target: str, eid: str) -> None:
+    """Keep Stage A text parseable even with two independent help controls."""
+    dialogue = re.fullmatch(r"对方说：“[^”]+”　.+", prompt)
+    if prompt.startswith("对方说：") and not dialogue:
+        fail(f"invalid dialogue prompt: {eid}")
+    # The template splits the two fields at the same full-width space.
+    words = hint
+    if dialogue:
+        meaning, _, words = hint.partition("　")
+        if not re.fullmatch(r"对方说的是“[^”]+”", meaning):
+            fail(f"missing dialogue meaning: {eid}")
+    if words:
+        if not words.startswith("词语：") or words.count("词语：") != 1 or any(
+            not re.fullmatch(r"[^·]+ · [^·]+", pair)
+            for pair in words.removeprefix("词语：").split("　")
+        ):
+            fail(f"invalid optional word hint: {eid}")
+    answer = target.strip().casefold().rstrip(".!?")
+    if answer and re.search(r"(?<!\w)" + re.escape(answer) + r"(?!\w)", (prompt + " " + hint).casefold()):
+        fail(f"full target visible in prompt or hint: {eid}")
+
+
 def read_csv(path: Path) -> list[dict[str, str]]:
     if not path.exists():
         fail(f"missing {path.relative_to(ROOT)}")
@@ -387,6 +409,7 @@ def main() -> None:
             if not cur.get(field, "").strip():
                 fail(f"reviewed Expression missing learner field: {eid}:{field}")
 
+        check_front(cur["Prompt"], cur["PromptHint"], cur["Target"], eid)
         sources, books = source_metadata(eid, occurrences, mapped)
         expected_publish.append({
             "ExpressionID": eid,

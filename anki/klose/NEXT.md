@@ -2,11 +2,19 @@
 
 [英语规则](AGENTS.md) · [项目索引](../../NEXT.md) · [发布清单](releases/current.json) · [导入流程](../../docs/ANKI_CURRENT_RELEASE_IMPORT.md)
 
+## 2026-12-21 Expressions 中文场景与关键词
+
+[本轮记录](../../docs/EXPRESSIONS_PROMPTS_20261221.md)覆盖 176 张卡的正面。68 张有对话释义，37 张有关键词，其中 6 张两者都有。关键词默认收起。原有身份、英文答案、顺序和准入不变。本地完整重建、只读校验和 54 项回归测试通过。
+
+- **Expressions 待更新**　9 月的桌面确认只适用于旧版。备份后按[导入流程](../../docs/ANKI_CURRENT_RELEASE_IMPORT.md)在原笔记类型中替换[正面模板](expressions/anki/card_front.html)，再按 ExpressionID 原地更新 [CSV](expressions/publish/anki-import.csv)。不重排。桌面导入、同步及 iPad 抽查均待确认。
+- **Vocabulary**　正式 CSV 与模板未变，保留 11 月桌面确认，iPad 仍待确认。
+- **学习效果**　等家长提供实际练习反馈。本次只做内容和程序复核，未调整 FSRS 或新增学习评价。
+
 ## 2026-12-20 工程整改
 
-[本轮记录](../../docs/MAINTENANCE_20261220.md)涵盖新卡暂缓、只读校验、难度配置、工作流和设备记录。当前学习难度、教材数据、学习准入、正式导入内容与卡片模板保持原样。本地完整重建、只读校验与 51 项测试通过。
+[本轮记录](../../docs/MAINTENANCE_20261220.md)涵盖新卡暂缓、只读校验、难度配置、工作流和设备记录。该次整改没有改变学习难度、教材、准入、导入内容或模板。本地完整重建、只读校验与 51 项测试通过。
 
-- **设备**　Vocabulary 最近一次桌面导入和同步确认在 11 月 2 日。Expressions 沿用 9 月 12 日已确认的同一份内容。两类卡片都缺少 iPad 同步与抽查确认，未取得设备本地文件摘要。[设备记录](releases/device_receipts.json)按卡组分别核对。
+- **设备**　Vocabulary 最近一次桌面导入和同步确认在 11 月 2 日。Expressions 当时沿用 9 月 12 日已确认的内容。两类卡片都缺少 iPad 同步与抽查确认，未取得设备本地文件摘要。[设备记录](releases/device_receipts.json)按卡组分别核对。
 - **学习效果**　等待家长输入。保留现有观察状态，不推算成绩，不代填评价，不调整每日新卡量或 FSRS。
 
 ## 2026-11-02 新概念一全册

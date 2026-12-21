@@ -46,13 +46,7 @@ communicative intent / situation
 → active English production
 ```
 
-正面显示：
-
-```text
-FunctionLabel
-Prompt
-PromptHint
-```
+[正面模板](card_front.html)先显示 `Prompt`。接话时把对方的英文原话放在场景上方。保留 `FunctionLabel` 供分类和检索，孩子不用先读教学术语。`PromptHint` 为空时没有按钮，有内容时默认收起。对话释义和关键词分别展开。
 
 正面不得显示 `Target`、`Pattern`、`MeaningUsage` 或 TTS，避免在主动回忆前泄露答案。
 
@@ -77,35 +71,23 @@ Examples 默认不自动播放。
 
 ## Front language policy
 
-当前 Klose 使用：
+当前使用 Stage A。写一两句日常中文，让孩子听一遍就知道该跟谁说什么。孩子主动开口时直接讲情境，接话时保留对方的原话。只提示与目标句型无关、可能难住孩子的词。不要给出整句答案、目标句型或语法标签。
 
-```text
-Stage A
-中文短场景 / 交际意图
-+ English minimal slot cue
-→ English production
-```
+正式 CSV 仍为 12 列，`#html:false`。以下为文本格式。表中的「空」代表字段留空。对话与任务、释义与词语、多组词语之间分别用一个全角空格（U+3000）隔开。
 
-中文 Prompt 必须短，只负责建立 communicative intent，不应直接给出可逐词翻译的完整目标句。
+| 情况 | Prompt | PromptHint |
+| --- | --- | --- |
+| 直接说 | 你没戴表。问问同学现在几点了。 | 空 |
+| 只需词语 | 朋友正在悉尼。打电话问问他，那边天气怎么样。 | 词语：悉尼 · Sydney |
+| 只需释义 | 对方说：“Would you like some juice?”　你正好想喝杯果汁。怎么回答才有礼貌？ | 对方说的是“你想喝点果汁吗？” |
+| 分开查看 | 对方说：“What did you do in Xi'an?”　你们专门去看了兵马俑。给朋友讲讲。 | 对方说的是“你们在西安做了什么？”　词语：兵马俑 · the Terracotta Warriors |
 
-推荐：
-
-```text
-【询问职业】
-想知道同学妈妈的职业
-person: your mother
-```
-
-不推荐：
-
-```text
-你妈妈做什么工作？
-```
+模板用原生 `details` 折叠帮助，脚本只负责分行和拆分按钮。脚本不执行时仍能读到完整场景，释义与词语共用一个折叠按钮。CSV 不会安装模板。使用旧模板的设备需要在原有 Note Type 中替换正面，见[导入说明](../../../../docs/ANKI_CURRENT_RELEASE_IMPORT.md)。
 
 长期演进：
 
 ```text
-Stage A — 中文短场景 / intent + English cue
+Stage A — 中文短场景，接话时给对方原话，可选词语默认收起
 Stage B — concise English intent + English cue
 Stage C — English-only situation / context
 ```
@@ -174,9 +156,8 @@ LearningOrder = 000001
 Front：
 
 ```text
-【询问职业】
-想知道同学妈妈的职业
-person: your mother
+用英语说
+小明刚聊到他妈妈。问问小明，他妈妈做什么工作。
 ```
 
 Target：
