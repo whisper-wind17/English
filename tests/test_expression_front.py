@@ -1,6 +1,10 @@
-"""Stage A production cards keep English answers and optional help out of first view."""
+"""Stage A shows vocabulary immediately and reserves translations for the answer."""
+import csv
+import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 
@@ -33,11 +37,54 @@ class ExpressionFrontTests(unittest.TestCase):
             with self.subTest(prompt=prompt, hint=hint), self.assertRaisesRegex(SystemExit, problem):
                 check_front(prompt, hint, "Why?", "fixture")
 
-    def test_only_prompt_and_closed_conditional_help_on_front(self):
-        front = (ROOT / "anki/klose/expressions/anki/card_front.html").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r"{{(.*?)}}", front),
+    @classmethod
+    def setUpClass(cls):
+        cls.base = ROOT / "anki/klose/expressions"
+        cls.front = (cls.base / "anki/card_front.html").read_text(encoding="utf-8")
+        cls.back = (cls.base / "anki/card_back.html").read_text(encoding="utf-8")
+
+    def test_front_has_no_controls_or_answer_fields(self):
+        self.assertEqual(re.findall(r"{{(.*?)}}", self.front),
                          ["Prompt", "#PromptHint", "PromptHint", "/PromptHint"])
-        section = front.split("{{#PromptHint}}")[1].split("{{/PromptHint}}")[0]
-        self.assertRegex(section, r"(?s)<details\b[^>]*>.*?</summary>.*?{{PromptHint}}.*?</details>")
-        self.assertNotRegex(front, r"<details\b[^>]*\bopen\b")
-        self.assertNotIn("<details", front.replace(section, ""))
+        self.assertNotRegex(self.front, r"(?i)<(?:details|summary|button|input|a)\b|\bonclick\s*=")
+        # Keep mixed hints hidden until the front has extracted just the vocabulary.
+        self.assertRegex(self.front, r'<div\b[^>]*\bhidden[^>]*>{{PromptHint}}</div>')
+
+    def test_back_preserves_answer_audio_and_lesson(self):
+        fields = re.findall(r"{{([^#/].*?)}}", self.back)
+        self.assertEqual(fields, ["FrontSide", "Target", "tts en_US:Target", "PromptHint",
+                                  "Pattern", "MeaningUsage", "Examples"])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js needed for template script simulation")
+    def test_actual_template_scripts_on_published_cards(self):
+        with (self.base / "publish/study.csv").open(encoding="utf-8-sig", newline="") as handle:
+            cards = [[r["ExpressionID"], r["Prompt"], r["PromptHint"]] for r in csv.DictReader(handle)]
+        scripts = re.findall(r"<script>(.*?)</script>", self.front + self.back, re.S)
+        # Only the template scripts are code. All field values travel as JSON on stdin.
+        simulation = r"""
+const assert = require('assert').strict;
+const rows = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+function field(textContent, hidden = false) {
+  return {textContent, hidden, remove() { this.hidden = true; }};
+}
+for (const [id, text, help] of rows) {
+  const prompt = field(text), speaker = field('', true);
+  const words = field(help, true), translation = field(help);
+  const front = {querySelector: key => ({
+    '.prompt': prompt, '.function-label': speaker, '.prompt-hint[hidden]': help ? words : null
+  })[key]};
+  const document = {getElementById: key => ({
+    'expression-front': front, 'dialogue-meaning': help ? translation : null
+  })[key]};
+  // The examples formatter is unrelated and safely skips a missing examples node.
+  """ + "\n".join(scripts) + r"""
+  const visible = field => field.hidden ? '' : field.textContent;
+  const end = text.startsWith('对方说：“') ? text.indexOf('”　') : -1;
+  const [meaning, terms] = help.split('词语：');
+  assert.equal(visible(prompt), end < 0 ? text : text.slice(end + 2), id);
+  assert.equal(visible(speaker), end < 0 ? '' : text.slice('对方说：“'.length, end), id);
+  assert.equal(visible(words), terms ? terms.split('　').join('\n') : '', id);
+  assert.equal(visible(translation), meaning.trim(), id);
+}
+"""
+        subprocess.run(["node", "-e", simulation], input=json.dumps(cards), text=True, check=True)

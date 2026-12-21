@@ -5,6 +5,22 @@
 <div class="target">{{Target}}</div>
 <div class="tts">{{tts en_US:Target}}</div>
 
+{{#PromptHint}}
+<div id="dialogue-meaning" class="prompt-hint">{{PromptHint}}</div>
+<script>
+  (function () {
+    var hint = document.getElementById('dialogue-meaning');
+    if (!hint) return;
+    var meaning = hint.textContent.match(/^(对方说的是“[^”]+”)(?:\u3000|$)/);
+    if (meaning) {
+      hint.textContent = meaning[1];
+    } else {
+      hint.remove();
+    }
+  })();
+</script>
+{{/PromptHint}}
+
 {{#Pattern}}
 <div class="section">
   <div class="section-label">Pattern</div>

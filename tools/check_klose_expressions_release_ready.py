@@ -78,11 +78,11 @@ def fail(msg: str) -> None:
 
 
 def check_front(prompt: str, hint: str, target: str, eid: str) -> None:
-    """Keep Stage A text parseable even with two independent help controls."""
+    """Check the front word list and the translation reserved for the answer side."""
     dialogue = re.fullmatch(r"对方说：“[^”]+”　.+", prompt)
     if prompt.startswith("对方说：") and not dialogue:
         fail(f"invalid dialogue prompt: {eid}")
-    # The template splits the two fields at the same full-width space.
+    # Both templates use the same full-width separator (U+3000).
     words = hint
     if dialogue:
         meaning, _, words = hint.partition("　")
