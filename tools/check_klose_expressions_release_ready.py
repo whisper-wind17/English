@@ -78,16 +78,30 @@ def fail(msg: str) -> None:
 
 
 def check_front(prompt: str, hint: str, target: str, eid: str) -> None:
-    """Check the front word list and the translation reserved for the answer side."""
-    dialogue = re.fullmatch(r"对方说：“[^”]+”　.+", prompt)
-    if prompt.startswith("对方说：") and not dialogue:
-        fail(f"invalid dialogue prompt: {eid}")
+    """Stage A prompts need a scene, an optional attributed line and a speaking task."""
+    parts = prompt.split("\u3000")
+    if len(parts) not in (2, 3) or not all(x.strip() for x in parts):
+        fail(f"missing scene or speaking task: {eid}")
+    scene, task = parts[0], parts[-1]
+    if any(not re.search(r"[\u4e00-\u9fff]", text) or '：“' in text for text in (scene, task)):
+        fail(f"invalid scene or speaking task: {eid}")
+    if re.fullmatch(r"(?:你)?怎么(?:回答|说|回他|回她)[？?。]?", task):
+        fail(f"unspecified speaking task: {eid}")
+    dialogue = len(parts) == 3
+    if dialogue:
+        line = re.fullmatch(r'([^：]+)：“([^”]+)”', parts[1])
+        if (not line or not re.search(r"[\u4e00-\u9fff]", line[1]) or
+                re.fullmatch(r"(?:对方|有人|他|她)?(?:问你?|说|告诉你)", line[1]) or
+                not re.search(r"[A-Za-z]", line[2])):
+            fail(f"missing dialogue speaker or line: {eid}")
     # Both templates use the same full-width separator (U+3000).
     words = hint
     if dialogue:
         meaning, _, words = hint.partition("　")
         if not re.fullmatch(r"对方说的是“[^”]+”", meaning):
             fail(f"missing dialogue meaning: {eid}")
+    elif hint.startswith("对方说的是"):
+        fail(f"translation without dialogue: {eid}")
     if words:
         if not words.startswith("词语：") or words.count("词语：") != 1 or any(
             not re.fullmatch(r"[^·]+ · [^·]+", pair)

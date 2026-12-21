@@ -1,5 +1,10 @@
 <div class="expression-card" id="expression-front">
-  <div class="function-label" lang="en" hidden></div>
+  <div class="scene meaning-usage" style="margin-bottom: 16px" hidden></div>
+  <div class="dialogue" style="border-left: 3px solid #93AFC9; padding-left: 14px; margin-bottom: 20px" hidden>
+    <div class="speaker section-label"></div>
+    <div class="line function-label" lang="en" style="margin-bottom: 0"></div>
+  </div>
+  <div class="turn section-label" hidden>轮到你了</div>
   <div class="prompt">{{Prompt}}</div>
   {{#PromptHint}}
   <div class="prompt-hint" style="white-space: pre-line" hidden>{{PromptHint}}</div>
@@ -9,12 +14,20 @@
   (function () {
     var front = document.getElementById('expression-front');
     var prompt = front.querySelector('.prompt');
-    var dialogue = prompt.textContent.match(/^对方说：“([^”]+)”\u3000(.+)$/);
-    if (dialogue) {
-      var speaker = front.querySelector('.function-label');
-      speaker.textContent = dialogue[1];
-      speaker.hidden = false;
-      prompt.textContent = dialogue[2];
+    // Keep the complete, readable prompt if the fields are from another release.
+    var parts = prompt.textContent.split('\u3000');
+    var speech = parts.length === 3 && parts[1].match(/^([^：]+)：“([^”]+)”$/);
+    if (speech || (parts.length === 2 && parts[0].indexOf('：“') === -1)) {
+      var scene = front.querySelector('.scene');
+      scene.textContent = parts[0];
+      scene.hidden = false;
+      if (speech) {
+        front.querySelector('.speaker').textContent = speech[1];
+        front.querySelector('.line').textContent = '“' + speech[2] + '”';
+        front.querySelector('.dialogue').hidden = false;
+        front.querySelector('.turn').hidden = false;
+      }
+      prompt.textContent = parts[parts.length - 1];
     }
 
     // PromptHint can also contain a translation. Only show the word list here.
