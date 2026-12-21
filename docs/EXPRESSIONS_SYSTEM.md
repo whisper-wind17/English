@@ -234,7 +234,7 @@ ContextNote
 
 ```text
 Stage A — current elementary phase
-中文短场景 / 交际意图 + 英文最小 slot cue
+中文短场景，接话时给对方的英文原话，必要时可展开词语
 → English production
 
 Stage B — transition phase
@@ -246,23 +246,13 @@ Stage C — advanced phase
 → English production
 ```
 
-当前 Klose 使用 Stage A。原因是 Front 的核心任务是触发 communicative intent 后主动产出目标英语，而不是同时测试较长英文场景的阅读理解。
+当前使用 Stage A。每张卡交代孩子在和谁说话、发生了什么、轮到自己该做什么。用孩子平常听得懂的话。可以直接说清时间、地点或人物，不必为避开翻译而把意思写成抽象的任务说明。
 
-Stage A 的中文必须保持“短场景 / 意图提示”，不能直接给出可逐词翻译的完整中文目标句。例如优先：
+- 发起对话时给一个具体场景。例如「你没戴表。问问同学现在几点了。」
+- 接话时先给对方的话，再交代孩子想表达的意思。对方说 “Would you like some juice?”，孩子看到「你正好想喝杯果汁。怎么回答才有礼貌？」可以按需查看对方那句话的中文意思。
+- 默认不显示英文关键词。某个词可能难住孩子，且它不属于这张卡要练的说法，才把它放进可展开的提示。例如练过去时可以提示兵马俑的英文名，动作和时态由孩子自己说。练比较时不提前给 bigger 和 mine。
 
-```text
-【询问职业】
-想知道同学妈妈的职业
-person: your mother
-```
-
-而不是：
-
-```text
-你妈妈做什么工作？
-```
-
-后者过于接近中译英，会强化 translation route，而不是 intent → English production。
+同一情境可能有多种地道说法。交流时看对方能否听懂、意思是否合适。若孩子用了另一种说法，单独看这次有没有练到目标句型。不要据此推断孩子已经掌握或遗忘。实际学习观察等家长输入。
 
 Front 向英文迁移不按固定年级或年龄自动触发，也不需要新增 acquisition-history 状态。应根据真实学习表现决定：当 Klose 能稳定理解简短英文 intent，且英文 Front 不再显著增加无关阅读负担时，可以把 Presentation 从 Stage A 调整到 Stage B；以后再进入 Stage C。
 
@@ -286,16 +276,16 @@ CanonicalForm: What's [person]'s job?
 当前：
 
 ```text
-Prompt: 想知道同学妈妈的职业
-PromptHint: person: your mother
+Prompt: 小明刚聊到他妈妈。问问小明，他妈妈做什么工作。
+PromptHint: （留空）
 Target: What's your mother's job?
 ```
 
 以后可以变成：
 
 ```text
-Prompt: Ask about your classmate's mother's job.
-PromptHint: person: your mother
+Prompt: Your friend is talking about his mum. Ask about her job.
+PromptHint: （留空）
 Target: What's your mother's job?
 ```
 
@@ -365,20 +355,9 @@ Intent / Situation
 → English Production
 ```
 
-当前 Front 采用：
+以 KE000001 为例，正面只显示场景和任务。
 
-```text
-中文短场景 / intent
-+ English minimal slot cue
-```
-
-例如：
-
-```text
-【询问职业】
-想知道同学妈妈的职业
-person: your mother
-```
+> 小明刚聊到他妈妈。问问小明，他妈妈做什么工作。
 
 Klose 主动说：
 
@@ -406,9 +385,7 @@ TTS
 
 解释保持短小，只承担 micro-lesson，不把卡片做成完整语法课。
 
-正面优先使用场景 / intent / slot cue，避免长期形成机械的“完整中文句子 → 英文翻译”通路。Front 语言按第 6 节的 Stage A → B → C 演进，但 Card 训练方向始终保持 intent / situation → English production。
-
-具体字段和模板已实现，见 `anki/klose/expressions/anki/README.md`。
+正面只显示本轮对话需要的信息。教学分类留在后台，英文提示按需展开。提示和模板约定见[卡片说明](../anki/klose/expressions/anki/README.md)。
 
 ---
 
@@ -514,7 +491,7 @@ freeze identity/release contract
 当前 Front policy：
 
 ```text
-Stage A = 中文短场景 / intent + English minimal slot cue
+Stage A = 中文短场景，接话时给对方原话，词语提示默认收起
 ```
 
 长期演进：
