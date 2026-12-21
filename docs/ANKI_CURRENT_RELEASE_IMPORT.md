@@ -29,11 +29,14 @@
 
 字段顺序和正反面行为以 [Vocabulary 卡片契约](../anki/klose/anki/README.md) 和 [Expressions 卡片契约](../anki/klose/expressions/anki/README.md) 为准。CSV 的 Tags 映射到 Anki 标签，不映射到本地 UserMemo。LearningOrder 按字段名核对，避免凭界面序号猜测。
 
-## Expressions 正面更新
+## Expressions 正反面更新
 
-从旧版常显提示迁移时，备份后先在已有的 `Klose Expression` → `Production` 中，用[正面模板](../anki/klose/expressions/anki/card_front.html)的全部源码替换 Front Template。背面和样式沿用原件。再导入同一发布的 [Expressions CSV](../anki/klose/expressions/publish/anki-import.csv)，勿选同名词汇文件。只更新题面时不重排卡片。
+备份后，在原有 `Klose Expression` 的 `Production` 卡片类型中，分别用[正面模板](../anki/klose/expressions/anki/card_front.html)和[背面模板](../anki/klose/expressions/anki/card_back.html)替换 Front Template 和 Back Template。保留原样式和字段。只替换正面会丢失对话的中文释义。
 
-抽查时看三种情况。KE000155 不应提前显示比较级和物主代词。KE000091 应先显示邀请喝果汁的英语问句，可展开中文意思。KE000124 展开对方的话后，兵马俑的英文名仍应收起。清单的 `prompt_hint_nonempty` 包含对话释义，不能直接当作关键词卡数。
+- 已经导入 12 月 21 日新版中文场景，且正式 CSV 与清单摘要一致时，只更新两个模板。
+- 仍在用 9 月的版本时，还要按 ExpressionID 原地导入 [Expressions CSV](../anki/klose/expressions/publish/anki-import.csv)。不要选到词汇卡组的同名文件。两版都是 176 张，不能只看数量。
+
+这次不需要重排。抽查 KE000155 只给试鞋场景，KE000004 直接显示「悉尼 · Sydney」，KE000091 翻面后显示果汁邀请的中文意思。KE000124 正面先看到西安之行的英文问句和兵马俑的英文名，翻面后才看到问题的中文意思。清单的 `prompt_hint_nonempty` 包含对话释义，不能直接当作关键词卡数。
 
 ## 导入和新卡准入
 

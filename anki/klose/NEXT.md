@@ -2,11 +2,11 @@
 
 [英语规则](AGENTS.md) · [项目索引](../../NEXT.md) · [发布清单](releases/current.json) · [导入流程](../../docs/ANKI_CURRENT_RELEASE_IMPORT.md)
 
-## 2026-12-21 Expressions 中文场景与关键词
+## 2026-12-21 Expressions 正反面
 
-[本轮记录](../../docs/EXPRESSIONS_PROMPTS_20261221.md)覆盖 176 张卡的正面。68 张有对话释义，37 张有关键词，其中 6 张两者都有。关键词默认收起。原有身份、英文答案、顺序和准入不变。本地完整重建、只读校验和 54 项回归测试通过。
+[更新记录](../../docs/EXPRESSIONS_PROMPTS_20261221.md)覆盖 176 张卡。正面无需点击。37 张直接显示关键词，68 张在背面提供对话释义，其中 6 张兼有两者。与同日的折叠提示版相比，CSV 和样式保持不变。完整重建、只读验证和 56 项测试通过。
 
-- **Expressions 待更新**　9 月的桌面确认只适用于旧版。备份后按[导入流程](../../docs/ANKI_CURRENT_RELEASE_IMPORT.md)在原笔记类型中替换[正面模板](expressions/anki/card_front.html)，再按 ExpressionID 原地更新 [CSV](expressions/publish/anki-import.csv)。不重排。桌面导入、同步及 iPad 抽查均待确认。
+- **Expressions 待更新**　9 月的桌面确认只适用于旧版。备份后按[导入流程](../../docs/ANKI_CURRENT_RELEASE_IMPORT.md)在原类型更新[正面模板](expressions/anki/card_front.html)与[背面模板](expressions/anki/card_back.html)。仍用 9 月题面时，还要按 ExpressionID 更新 [CSV](expressions/publish/anki-import.csv)。已导入同日新版 CSV 时无需重复导入。不重排。桌面更新、同步及 iPad 抽查均待确认。
 - **Vocabulary**　正式 CSV 与模板未变，保留 11 月桌面确认，iPad 仍待确认。
 - **学习效果**　等家长提供实际练习反馈。本次只做内容和程序复核，未调整 FSRS 或新增学习评价。
 

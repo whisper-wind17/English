@@ -1,41 +1,31 @@
 <div class="expression-card" id="expression-front">
-  <div class="function-label">用英语说</div>
+  <div class="function-label" lang="en" hidden></div>
   <div class="prompt">{{Prompt}}</div>
   {{#PromptHint}}
-  <details class="prompt-hint">
-    <summary style="cursor: pointer; padding: 8px 0">看提示</summary>
-    <div>{{PromptHint}}</div>
-  </details>
+  <div class="prompt-hint" style="white-space: pre-line" hidden>{{PromptHint}}</div>
   {{/PromptHint}}
 </div>
 <script>
   (function () {
-    // The plain text stays usable with a single closed hint even without JS.
     var front = document.getElementById('expression-front');
     var prompt = front.querySelector('.prompt');
-    var dialogue = prompt.textContent.match(/^(对方说：“[^”]+”)　(.+)$/);
+    var dialogue = prompt.textContent.match(/^对方说：“([^”]+)”\u3000(.+)$/);
     if (dialogue) {
-      front.querySelector('.function-label').textContent = dialogue[1];
+      var speaker = front.querySelector('.function-label');
+      speaker.textContent = dialogue[1];
+      speaker.hidden = false;
       prompt.textContent = dialogue[2];
     }
 
-    var hint = front.querySelector('details');
+    // PromptHint can also contain a translation. Only show the word list here.
+    var hint = front.querySelector('.prompt-hint[hidden]');
     if (!hint) return;
-    var content = hint.querySelector('div');
-    var parts = content.textContent.split('　词语：');
-    if (parts.length === 2) {
-      // Looking up the other speaker's meaning must not reveal the word.
-      var word = hint.cloneNode(true);
-      word.querySelector('summary').textContent = '看关键词';
-      word.querySelector('div').textContent = parts[1];
-      content.textContent = parts[0];
-      front.appendChild(word);
-    }
-    if (parts[0].startsWith('对方说的是“')) {
-      hint.querySelector('summary').textContent = '这句话是什么意思？';
-    } else if (parts[0].startsWith('词语：')) {
-      hint.querySelector('summary').textContent = '看关键词';
-      content.textContent = parts[0].slice(3);
+    var words = hint.textContent.match(/(?:^|\u3000)词语：(.+)$/);
+    if (words) {
+      hint.textContent = words[1].replace(/\u3000/g, '\n');
+      hint.hidden = false;
+    } else {
+      hint.remove();
     }
   })();
 </script>
